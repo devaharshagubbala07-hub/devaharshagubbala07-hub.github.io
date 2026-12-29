@@ -29,7 +29,9 @@ The prescription-spending repository also contains an **unfinished Power BI exte
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. HTTP is required for dashboards that load JSON. Main content and baseline case-study charts remain readable without JavaScript. Motion respects reduced-motion preferences and the site's motion switch.
+Open `http://localhost:8000/`. HTTP is required for dashboards that load JSON. The homepage works without a framework or a build step. Main content and the default case-study charts remain readable without JavaScript. Motion respects reduced-motion preferences. The circuit illustration and the project sphere have independent pause controls.
+
+The featured comparison uses 2023 and 2024 `claims` and `spend_cents` in [the Part D data](projects/prescription-spending/data.json) for the selected GLP-1/GIP drugs and all listed products. Both views share a percentage scale. The volume component holds the 2023 average per fill constant. The second component multiplies the change in that average by the 2024 fill count. Their sum equals the change in gross spending before rounding. Differences in drug mix and supply per fill affect these averages. Refresh the initial HTML and the inline `spend-data` together when updating the source period.
 
 ## Rebuild case studies
 
@@ -55,4 +57,4 @@ Requires Python 3.11+ and Node.js. Checks local links, anchors, assets, JSON and
 
 GitHub Pages publishes the root of `main`. Keep `.nojekyll`. The claims `demo/` mirrors the dashboard in `healthcare-claims-analytics`; prescription and AI project pages mirror their analysis repositories. Keep copies aligned when changing them.
 
-The navy layout includes a generated, decorative analyst-workspace image. Its charts do not represent the project data. [Artwork details](assets/README.md).
+The profile illustration, animated circuit traces and project sphere are decorative. The charts in the project descriptions use the data identified for each project. [Artwork and font credits](assets/README.md).

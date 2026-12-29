@@ -1,8 +1,14 @@
-# Analyst workspace background
+# Portfolio artwork
+
+The homepage uses the same generated circuit-board portrait in two WebP sizes. The small illustrated avatar is based on Devaharsha's photo. The heartbeat and illuminated traces are illustrative animation, not medical measurements. The project sphere links to five independent studies.
+
+DM Sans, DM Mono and Space Grotesk are served locally under the [SIL Open Font License](fonts/LICENSES.txt).
+
+## Previous analyst workspace background
 
 An illustrative workspace image generated with the built-in image generation tool for this portfolio. It is not a photograph of Devaharsha's actual office, and its decorative chart shapes do not represent project results. No client or patient records appear in the asset.
 
-Published assets:
+Retained assets from the previous layout:
 
 - `assets/analyst-workspace.webp` — full-width image, encoded for the web.
 - `assets/analyst-workspace-small.webp` — a smaller version for narrow screens.

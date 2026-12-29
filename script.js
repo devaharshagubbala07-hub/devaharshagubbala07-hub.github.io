@@ -1,140 +1,332 @@
+(()=>{
+ const root=document.documentElement,selector=document.getElementById('theme');
+ function reflect(){
+  const name=root.dataset.theme==='light'?'Switch to dark mode':'Switch to light mode';
+  document.querySelector('meta[name="theme-color"]').content=root.dataset.theme==='light'?'#ffffff':'#030611';
+  selector.setAttribute('aria-label',name);selector.title=name;
+ }
+ selector.addEventListener('click',()=>{
+  root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
+  reflect();
+  try{localStorage.setItem('dg-neural-theme',root.dataset.theme)}catch{}
+  document.dispatchEvent(new Event('palettechange'));
+ });
+ reflect();selector.hidden=false;
+})();
+
 (() => {
-  "use strict";
-  const root = document.documentElement;
-  const header = document.querySelector("[data-header]");
-  const nav = document.querySelector("[data-nav]");
-  const navToggle = document.querySelector("[data-nav-toggle]");
-  const navLabel = document.querySelector("[data-nav-label]");
-  const progress = document.querySelector("[data-reading-progress]");
-  const motionToggle = document.querySelector("[data-motion-toggle]");
-  const motionLabel = document.querySelector("[data-motion-label]");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const year = document.querySelector("[data-year]");
-  if (year) year.textContent = new Date().getFullYear();
-
-  let motionPreference = "on";
-  try { motionPreference = localStorage.getItem("dg-portfolio-motion") || "on"; } catch (_) { /* Preferences are optional. */ }
-  const motionAllowed = () => motionPreference !== "off" && !reducedMotion.matches;
-  const applyMotion = () => {
-    const enabled = motionAllowed();
-    root.dataset.motion = enabled ? "on" : "off";
-    motionToggle.hidden = false;
-    motionToggle.disabled = reducedMotion.matches;
-    motionToggle.setAttribute("aria-pressed", String(enabled));
-    motionToggle.setAttribute("aria-label", reducedMotion.matches ? "Motion reduced by your device preference" : "Portfolio animations");
-    motionToggle.title = reducedMotion.matches ? "Following your device’s reduced-motion setting" : "Turn portfolio animations on or off";
-    motionLabel.textContent = reducedMotion.matches ? "Reduced motion" : enabled ? "Motion on" : "Motion off";
-    motionToggle.querySelector(".motion-icon").textContent = enabled ? "Ⅱ" : "▷";
-    if (!enabled) document.querySelectorAll(".will-reveal").forEach(el => el.classList.add("is-visible"));
-  };
-  applyMotion();
-  motionToggle.addEventListener("click", () => {
-    motionPreference = motionAllowed() ? "off" : "on";
-    try { localStorage.setItem("dg-portfolio-motion", motionPreference); } catch (_) { /* No persistent storage is required. */ }
-    applyMotion();
-  });
-  reducedMotion.addEventListener("change", applyMotion);
-
-  const closeNav = () => {
-    navToggle.setAttribute("aria-expanded", "false");
-    nav.classList.remove("open");
-    document.body.classList.remove("nav-open");
-    navLabel.textContent = "Menu";
-  };
-  navToggle.hidden = false;
-  navToggle.addEventListener("click", () => {
-    const open = navToggle.getAttribute("aria-expanded") !== "true";
-    navToggle.setAttribute("aria-expanded", String(open));
-    nav.classList.toggle("open", open);
-    document.body.classList.toggle("nav-open", open);
-    navLabel.textContent = open ? "Close" : "Menu";
-  });
-  document.querySelector(".brand").addEventListener("click", closeNav);
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeNav));
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
-      closeNav();
-      navToggle.focus();
-    }
-  });
-  window.addEventListener("resize", () => { if (window.innerWidth > 900) closeNav(); }, { passive: true });
-  root.classList.add("nav-ready");
-
-  const navSections = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({link, section: document.querySelector(link.getAttribute("href"))})).filter(item => item.section);
-  let scrollQueued = false;
-  const updateScroll = () => {
-    header.classList.toggle("scrolled", window.scrollY > 14);
-    const range = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0})`;
-    let active = null;
-    for (const item of navSections) if (item.section.getBoundingClientRect().top <= 170) active = item.link;
-    for (const item of navSections) {
-      if (item.link === active) item.link.setAttribute("aria-current", "location");
-      else item.link.removeAttribute("aria-current");
-    }
-    scrollQueued = false;
-  };
-  window.addEventListener("scroll", () => {
-    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(updateScroll); }
-  }, { passive: true });
-  window.addEventListener("resize", updateScroll, { passive: true });
-  updateScroll();
-
-  // Same pipeline results as the full demonstration. Figures update immediately;
-  // visual transitions never generate intermediate numerical values.
-  try {
-    const data = JSON.parse(document.querySelector("#preview-data").textContent);
-    const previewButtons = [...document.querySelectorAll("[data-preview-year]")];
-    const money = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", minimumFractionDigits:2});
-    const integer = new Intl.NumberFormat("en-US");
-    let currentYear = "2025";
-    const updatePreview = selectedYear => {
-      const row = data.annual.find(item => String(item.year) === selectedYear);
-      if (!row) return;
-      document.querySelector("[data-preview-pmpm]").textContent = money.format(row.pmpm);
-      document.querySelector("[data-preview-members]").textContent = integer.format(row.members);
-      document.querySelector("[data-preview-months]").textContent = integer.format(row.member_months);
-      document.querySelector("[data-preview-scope]").textContent = selectedYear;
-      previewButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.previewYear === selectedYear)));
-      document.querySelectorAll("[data-year-bar]").forEach(bar => bar.classList.toggle("is-selected", bar.dataset.yearBar === selectedYear));
-      if (currentYear !== selectedYear && motionAllowed()) document.querySelector(".desk-readout").animate([{opacity:.5,transform:"translateY(4px)"},{opacity:1,transform:"translateY(0)"}], {duration:250,easing:"ease-out"});
-      currentYear = selectedYear;
-    };
-    previewButtons.forEach(button => button.addEventListener("click", () => updatePreview(button.dataset.previewYear)));
-    updatePreview(currentYear);
-    document.querySelector(".year-switch").hidden = false;
-  } catch (error) {
-    // Static chart, labels, and the link remain useful if data cannot be parsed.
-    console.warn("Interactive preview unavailable; showing the static chart.", error);
+  const rows = [...document.querySelectorAll('.study')];
+  const filters = [...document.querySelectorAll('.filters button')];
+  function filter(index) {
+    filters.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
+    rows.forEach((row,i) => row.hidden = index===1 ? i>1 : index===2 && i<2);
   }
-
-  const methodButtons = [...document.querySelectorAll("[data-method]")];
-  const methodPanels = [...document.querySelectorAll(".method-panel")];
-  const showMethod = button => {
-    methodButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-    methodPanels.forEach(panel => {
-      panel.hidden = panel.id !== button.getAttribute("aria-controls");
-      panel.classList.toggle("method-ready-panel", !panel.hidden);
-    });
-  };
-  methodButtons.forEach(button => button.addEventListener("click", () => showMethod(button)));
-  if (methodButtons.length) { showMethod(methodButtons[0]); root.classList.add("method-ready"); }
-
-  if ("IntersectionObserver" in window && motionAllowed()) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.07, rootMargin: "0px 0px -20px 0px" });
-    document.querySelectorAll("[data-reveal]").forEach(element => {
-      // Only animate off-screen content; no content is hidden while awaiting observation.
-      if (element.getBoundingClientRect().top > window.innerHeight && !element.contains(document.querySelector(":target"))) {
-        element.classList.add("will-reveal");
-        observer.observe(element);
-      }
-    });
+  filters.forEach((b,i)=>b.addEventListener('click',()=>filter(i)));
+  document.querySelector('.filters').hidden=false;
+  function jump(hash,focus) {
+    if (hash === '#sql-detail') {
+      filter(0);
+      document.getElementById('demo').open=true;
+      const sql=document.getElementById('sql-detail');
+      sql.open=true;
+      sql.scrollIntoView({block:'center'});
+      return;
+    }
+    if(hash === '#work' || hash === '#projects' || hash === '#more-projects') filter(0);
+    if(hash === '#academic') hash='#fhir';
+    const selected=rows.find(row => '#'+row.id===hash);
+    if (!selected) return;
+    filter(0);
+    selected.open=true;
+    if (focus) selected.querySelector('summary').focus({preventScroll:true});
+    selected.scrollIntoView({block:'start'});
   }
+  document.querySelectorAll('.planet').forEach(a=>a.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(location.hash!==a.hash) location.hash=a.hash;
+    jump(a.hash,true);
+  }));
+  window.addEventListener('hashchange',()=>jump(location.hash,false));
+  document.querySelectorAll('a[href="#projects"]').forEach(a=>a.addEventListener('click',()=>filter(0)));
+  jump(location.hash,false);
+
+  // Particle globe: pre-render the dense contours once, then animate only the orbits.
+  const canvas=document.getElementById('sky'), context=canvas.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const pause=document.getElementById('pause');
+  const art=document.createElement('canvas'), w=1320,h=1138;
+  canvas.width=art.width=w; canvas.height=art.height=h;
+  const ctx=art.getContext('2d'),tau=2*Math.PI;
+  const {sin,cos,sqrt,pow}=Math;
+  let seed=318;
+  const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+  function dot(c,x,y,r,color) {
+    c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill();
+  }
+  function glow(c,x,y,r,col) {
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');
+    dot(c,x,y,r,g);
+  }
+  let daylight=false;const R=389;const rings=[
+    [665,189,-.43,'#56dfec',.60],
+    [635,185,-.43,'#7bafed',.28],
+    [580,305,.58,'#989cff',.32],
+    [512,339,-1.1,'#78ffef',.16]
+  ];
+  function orbit(c,ring,start,end){
+    const [a,b,tilt,color,opacity]=ring;
+    c.beginPath();c.ellipse(0,0,a,b,tilt,start,end);
+    c.lineWidth=1.6;c.strokeStyle=daylight?(tilt===-.43?'#17787c':'#475ea7'):color;c.globalAlpha=opacity;c.stroke();c.globalAlpha=1;
+  }
+  function prepareArt(){
+    ctx.save();ctx.clearRect(0,0,w,h);seed=318;
+    daylight=document.documentElement.dataset.theme==='light';
+    ctx.translate(w/2,h/2);
+  ctx.globalCompositeOperation='lighter';
+  if(!daylight){glow(ctx,-90,-80,550,'#065256a3');glow(ctx,137,67,520,'#31309bb0');}
+  for(let i=0;i<1400;i++){
+    let x=w*(rand()-.5),y=h*(rand()-.5);
+    let a=1-(x*x/435600+y*y/315000);
+    if(a<0)continue;
+    ctx.globalAlpha=a*(.2+rand()*.8);
+    dot(ctx,x,y,.35+rand()*1.8,'#9abffe');
+  }
+  ctx.globalAlpha=1;
+  rings.forEach(r=>orbit(ctx,r,Math.PI,tau));
+
+  ctx.globalCompositeOperation='source-over';
+  const base=ctx.createRadialGradient(90,100,20,5,0,R+10);
+  base.addColorStop(0,'#080f28');base.addColorStop(.74,'#0b2740');base.addColorStop(.96,'#153857');base.addColorStop(1,'#1c4564');
+  dot(ctx,0,0,R,base);
+  ctx.save();ctx.rotate(-.32);
+  ctx.globalCompositeOperation='lighter';
+  glow(ctx,-188,-127,315,'#074e3899');
+  glow(ctx,187,146,315,'#41239e99');
+  // Tilted latitude bands, warped around a spherical surface.
+  for(let j=1;j<142;j++){
+    const lat=Math.PI*(j/142-.5);
+    const count=Math.ceil(188*cos(lat));
+    for(let k=0;k<=count;k++){
+      const lng=Math.PI*(k/count-.5);
+      const d=lat+(.092*sin(3*lng+lat*5)+.048*sin(6*lng-4*lat+1.5)+.018*cos(12*lng+lat*2))*cos(lat);
+      let x=cos(d)*sin(lng),y=sin(d),z=cos(d)*cos(lng);
+      const yo=y*.9285+z*.3714,zo=z*.9285-y*.3714;
+      const n=.5+.5*sin(d*14+lng*2+4*sin(1.8*lng+lat*3));
+      const edge=1-Math.abs(zo);
+      let b=.32+.29*n+.19*edge+.23*(.5-y*.5);
+      if(zo<0)b*=.25;
+      const t=Math.max(0,Math.min(1,(x*.38+yo*.54+.48+.14*sin(lng*3+lat*5))));
+      const r=32+116*t*t, g=251-142*t, blue=219+35*t;
+      ctx.globalAlpha=Math.min(1,b*(.7+.3*rand()));
+      dot(ctx,x*R,yo*R,1.48+1.4*n+.48*edge,'rgb('+Math.round(r)+','+Math.round(g)+','+Math.round(blue)+')');
+    }
+  }
+  ctx.restore();
+  ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<4300;i++){
+    const angle=rand()*tau,l=R+(rand()-.4)*(rand()**3)*85;
+    ctx.globalAlpha=rand()*.8;
+    dot(ctx,l*cos(angle),l*sin(angle),.4+rand()*1.5,sin(angle+.55)<0?'#5bfcec':'#8f91ff');
+  }
+  ctx.globalAlpha=1;
+  rings.forEach(r=>orbit(ctx,r,0,Math.PI));
+  for(let i=0;i<2200;i++){
+    let a=rand()*Math.PI,b=166+rand()*44;
+    let x=655*cos(a),y=b*sin(a);
+    ctx.globalAlpha=rand()*.7;
+    dot(ctx,x*cos(-.43)-y*sin(-.43),x*sin(-.43)+y*cos(-.43),rand()*1.8,'#86edff');
+  }
+  ctx.globalAlpha=1;
+  function flare(x,y,r){
+    glow(ctx,x,y,r*3,daylight?'#04968a96':'#58eeeeb0');
+    ctx.beginPath();ctx.moveTo(x-r*1.7,y);ctx.lineTo(x+r*1.7,y);ctx.moveTo(x,y-r);ctx.lineTo(x,y+r);ctx.strokeStyle=daylight?'#006465':'#ddfffa';ctx.stroke();dot(ctx,x,y,r*.21,'white');
+  }
+  flare(-467,-195,13);flare(415,287,14);flare(201,-451,11);
+    ctx.restore();
+  }
+  prepareArt();
+  document.addEventListener('palettechange',()=>{prepareArt();draw()});
+  let paused=reduced.matches,inView=true,req,prev=0,time=0;
+  function draw(){
+    context.clearRect(0,0,w,h);
+    context.drawImage(art,0,0);
+    context.save();
+    context.translate(w/2,h/2);context.globalCompositeOperation='lighter';
+    rings.forEach(([a,b,t],i)=>{
+      const angle=(time*(.00018+i*.00004)+[2.45,.51,2.1,1.17][i])%tau;
+      const x=a*cos(angle)*cos(t)-b*sin(angle)*sin(t);
+      const y=a*cos(angle)*sin(t)+b*sin(angle)*cos(t);
+      if(angle>Math.PI&&x*x+y*y<R*R)return;
+      const color=daylight?(i%2?'#505ca8':'#00796f'):(i%2?'#a994ff':'#79fff6');
+      glow(context,x,y,33,color);dot(context,x,y,5.2,'#e4fbff');
+    });
+    context.restore();
+  }
+  function animate(now){
+    if(now-prev>40){time+=Math.min(now-prev,80);draw();prev=now}
+    req=requestAnimationFrame(animate);
+  }
+  function update(){
+    cancelAnimationFrame(req);
+    if(!paused&&inView&&!document.hidden)req=requestAnimationFrame(animate);
+    pause.setAttribute('aria-label',pause.title=paused?'Play animation':'Pause animation');
+    pause.querySelector('path').setAttribute('d',paused?'M5 3L17 10 5 17Z':'M5 4h3v12H5zM12 4h3v12h-3z');
+  }
+  pause.hidden=false;
+  pause.onclick=()=>{paused=!paused;update()};
+  reduced.addEventListener?.('change',()=>{paused=reduced.matches;update()});
+  document.addEventListener('visibilitychange',update);
+  if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{inView=e.isIntersecting;update()}).observe(canvas);
+  draw();update();
+})();
+
+
+// Both cohorts use the same percentage scale. The initial values are in HTML
+// so the finding stays readable with scripting disabled.
+(() => {
+  const panel = document.querySelector('#rx');
+  const buttons = [...panel.querySelectorAll('.rx-switch button')];
+  const comparison = JSON.parse(document.getElementById('spend-data').textContent);
+  const bars = [...panel.querySelectorAll('.driver')];
+  function select(key) {
+    const row = comparison[key];
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.series === key)));
+    bars.forEach((bar,i) => {
+      bar.querySelector('strong').textContent = row.labels[i];
+      bar.querySelector('i').style.width = row.widths[i] + '%';
+      bar.classList.toggle('negative',row.values[i] < 0);
+    });
+    panel.querySelector('.metric span').textContent = row.labels[2];
+    panel.querySelector('.metric small').textContent = row.title;
+    panel.querySelector('.rx-group').textContent = row.group;
+    panel.querySelector('.totals').textContent = row.totals;
+    panel.querySelector('.driver-note').textContent = row.note;
+  }
+  buttons.forEach(b => b.addEventListener('click',() => select(b.dataset.series)));
+  panel.querySelector('.rx-switch').hidden = false;
+})();
+
+
+(()=>{
+ const root=document.documentElement,canvas=document.getElementById('traces');
+ const scene=canvas.parentElement,ctx=canvas.getContext('2d'),motion=document.getElementById('motion');
+ const chip=scene.querySelector('.processor'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const w=canvas.width=1396,h=canvas.height=1127,cx=603,cy=315;
+ let day=root.dataset.theme==='light',paused=reduced.matches,onScreen=true,request,prev=0,t=0;
+ let pointed=false,focus=0,pointer=null,burst=-10;
+ const tau=Math.PI*2;
+ // These routes follow the electrical contacts and traces on the illustration.
+ function route(d){
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',d);
+  const length=path.getTotalLength();
+  const points=Array.from({length:Math.ceil(length/2)+1},(_,i)=>path.getPointAtLength(2*i));
+  return u=>points[Math.min(points.length-1,Math.round(Math.max(u,0)*(points.length-1)))];
+ }
+ const tracks=[
+  'M556 311 H446 L422 333 H399',
+  'M603 268 V222 L630 194 V159',
+  'M651 326 H692 L701 336 H733 L754 315 H786',
+  'M585 362 V387 L565 408 V461',
+  'M556 292 H527 L488 253 H469',
+  'M651 303 H692 L723 272 V247 L739 231',
+  'M556 326 H479 L447 356 V385',
+  'M593 268 V209 L611 191 V177',
+  'M651 349 H666 L677 360 H727 L750 366 L768 385 H832',
+  'M568 268 V256 L530 219 H482',
+  'M556 340 H511 L468 377 V405',
+  'M652 291 H671 L705 256 V237',
+  'M603 362 V426',
+  'M576 269 V248 L552 224 V204 L528 180 H492',
+  'M651 311 H713 L730 298 H745 L764 283 H780',
+  'M633 364 V384 L648 399 H669'
+ ].map(route);
+ const streams=[
+  'M314 167 C386 31 456 167 550 106 S750 61 886 182 S1117 172 1263 180',
+  'M687 91 C849 117 906 321 989 287 S1127 357 1217 316 S1293 270 1410 324',
+  'M784 128 C856 223 954 143 1100 229 S1201 317 1360 280',
+  'M834 438 C942 524 1027 463 1146 433 S1273 503 1400 486',
+  'M699 654 C800 452 838 639 968 600 S1146 461 1392 505',
+  'M696 721 Q798 614 921 659 T1204 664 T1431 618'
+ ].map(route);
+ const ecg=new Path2D('M575 316 H586 L591 309 L597 327 L604 294 L611 336 L617 316 H631');
+ function glow(x,y,r,color,a){
+  if(a<.005)return;
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,color+'00');
+  ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
+ }
+ function dot(x,y,r,color,a){
+  ctx.globalAlpha=a;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+ }
+ function spark(route,u,tint,a,r,step){
+  if(u<=0||u>=1)return;
+  const p=route(u),f=a*Math.min(1,9*u,9*(1-u));
+  glow(p.x,p.y,r*5,tint,.8*f);
+  for(let j=11;j>=0;j--){
+   const q=route(u-j*step);
+   dot(q.x,q.y,r*(1-j/14),j<2?(day?'#14065c':'#ffffff'):tint,f*(1-j/12));
+  }
+ }
+ let seed=743;
+ const random=()=> (seed=seed*16807%2147483647)/2147483647;
+ const dust=Array.from({length:145},(_,i)=>[i%streams.length,random(),.028+.044*random(),.65+random()*1.55,random()*63-32]);
+ function draw(){
+  ctx.clearRect(0,0,w,h);
+  const blue=day?'#005991':'#67ebff',violet=day?'#7b31c0':'#ed9eff';
+  const age=t-burst,beat=(t%3.7),bloom=Math.max(Math.exp(-age*3.2),.45*Math.exp(-beat*2.5));
+  const bright=day?'#122269':'#edfeff';
+  focus+=(Number(pointed)-focus)*.14;
+  glow(cx,cy,156,day?'#6793ff':'#6450ff',.08+.36*bloom+.12*focus);
+  glow(cx,cy,63,blue,.09+.38*bloom+.12*focus);
+  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.globalAlpha=.87+.13*focus;
+  ctx.strokeStyle=bright;ctx.shadowColor=blue;ctx.shadowBlur=8;ctx.lineWidth=4+1.1*bloom;ctx.stroke(ecg);
+  ctx.restore();
+  for(const [i,path] of tracks.entries()){
+   const tone=path(1).x<cx?blue:violet;
+   const u=((t+Math.floor(i/4)*.91+(i%4)*.055)%3.7)/1.22;
+   spark(path,u,tone,.88,4.7,.016);
+   if(age<1.5)spark(path,(age-(i%4)*.08)/.98,tone,1,6,.019);
+  }
+  for(const [i,start,speed,size,v] of dust){
+   const u=(start+t*speed)%1,p=streams[i](u),x=p.x,y=p.y+v+9*Math.sin(u*8+t+i);
+   const dx=pointer?x-pointer.x:0,dy=pointer?y-pointer.y:0;
+   const pull=pointer?Math.exp(-(dx*dx+dy*dy)/32000):0;
+   const alpha=Math.min(1,(.44+.39*Math.sin(start*87+t*1.3)+pull)*Math.sin(u*Math.PI));
+   dot(x+dx*pull*.45,y+dy*pull*.45,size+pull*2,u>.44?violet:blue,alpha);
+  }
+  for(const [i,path] of streams.entries()){
+   const u=(.37+i*.143+t*(.059+.008*i))%1;
+   spark(path,u,u<.32?blue:violet,.93,3.8,.0037);
+   if(age>.64&&age<2.2&&i>0)spark(path,(age-.64)/1.55,violet,1,4.8,.005);
+  }
+ }
+ function animate(now){
+  if(now-prev>31){t+=Math.min(now-prev,65)/1000;prev=now;draw()}
+  request=requestAnimationFrame(animate);
+ }
+ function update(){
+  cancelAnimationFrame(request);
+  if(!paused&&onScreen&&!document.hidden)request=requestAnimationFrame(animate);
+  motion.setAttribute('aria-label',motion.title=paused?'Play illustration':'Pause illustration');
+  motion.querySelector('path').setAttribute('d',paused?'M5 3L17 10 5 17Z':'M5 4h3v12H5zM12 4h3v12h-3z');
+  chip.disabled=paused;
+ }
+ motion.hidden=false;
+ motion.addEventListener('click',()=>{paused=!paused;update()});
+ reduced.addEventListener?.('change',()=>{paused=reduced.matches;update()});
+ chip.addEventListener('click',()=>{if(t-burst>.76)burst=t});
+ chip.addEventListener('pointerenter',()=>{pointed=true});
+ chip.addEventListener('pointerleave',()=>{pointed=false});
+ scene.addEventListener('pointermove',e=>{
+  const box=scene.getBoundingClientRect();
+  pointer={x:(e.clientX-box.left)*w/box.width,y:(e.clientY-box.top)*h/box.height};
+ });
+ scene.addEventListener('pointerleave',()=>{pointer=null});
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;update()}).observe(scene);
+ document.addEventListener('visibilitychange',update);
+ document.addEventListener('palettechange',()=>{day=root.dataset.theme==='light';draw()});
+ draw();update();
 })();
