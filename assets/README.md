@@ -2,7 +2,7 @@
 
 The dark theme uses a generated circuit-board portrait served in two WebP sizes. Activate the chip to send a pulse. The heartbeat and traces are illustrative, not medical measurements. The small illustrated avatar is based on Devaharsha's photo. The project sphere links to seven case studies.
 
-The Data Waves light theme draws a line through five annual totals from the [Medicare Part D analysis](../projects/prescription-spending/). Only the five markers represent observations. The smooth connector guides the eye; the animated curves behind it are decorative. Use the years to explore spending, and the pause button to stop motion.
+The Project Library uses CSS book bindings, inline SVG icons and a procedural linen texture in cloth.svg. Each volume links to the corresponding case study on the page. The reader pulls its summaries, figures and project links from those same case studies. The illustration control pauses the moving light and page-turn effects.
 
 DM Sans, DM Mono and Space Grotesk are served locally under the [SIL Open Font License](fonts/LICENSES.txt). The light theme also uses locally hosted [Fraunces](fonts/Fraunces-OFL.txt) regular and italic under the SIL Open Font License.
 

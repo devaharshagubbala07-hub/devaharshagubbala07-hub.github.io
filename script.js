@@ -294,74 +294,6 @@
   'M699 654 C800 452 838 639 968 600 S1146 461 1392 505',
   'M696 721 Q798 614 921 659 T1204 664 T1431 618'
  ].map(route);
- // The line connects annual CMS observations on a linear dollar scale.
- // The much lighter strokes behind it are decorative and never move the marks.
- const field=document.getElementById('wave-art').getContext('2d');
- const keys=[...document.querySelectorAll('.wave-points button')];
- const marks=keys.map((button,i)=>{
-   const y=.82-.60*Number(button.dataset.billions)/30;
-   button.style.setProperty('--y',100*y+'%');
-   const activate=()=>keys.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-   button.addEventListener('click',activate);
-   button.addEventListener('focus',activate);
-   button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')activate()});
-   button.addEventListener('keydown',e=>{
-     let next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:keys.length-1}[e.key];
-     if(next==null)return;
-     e.preventDefault();
-     keys[Math.max(0,Math.min(keys.length-1,next))].focus();
-   });
-   return {x:1000*(i+.5)/keys.length,y:600*y};
- });
- // Like the CSS canvas, each side extends 20% beyond the plotting area.
- // Normalize to a 1000 × 600 chart in the middle of that canvas.
- const sx=field.canvas.width/1400,sy=field.canvas.height/840;
- field.setTransform(sx,0,0,sy,200*sx,120*sy);
- function wash(stops){
-   const gradient=field.createLinearGradient(-170,0,1200,0);
-   for(const [offset,alpha] of stops)gradient.addColorStop(offset,'rgba(46,92,151,'+alpha+')');
-   return gradient;
- }
- const mainInk=wash([[0,0],[.13,.24],[.35,.67],[.53,.7],[.79,.78],[1,.13]]);
- const fineInk=wash([[0,0],[.19,.23],[.52,.4],[.85,.38],[1,.08]]);
- function dataWaves(){
-   field.clearRect(-200,-120,1400,840);
-   // Two fans of Bézier strokes form a moving engraving behind the trend.
-   const sway=18*Math.sin(t*.48),drift=16*Math.sin(t*.34+1.5);
-   field.lineWidth=1.28;
-   field.strokeStyle=fineInk;
-   for(let n=0;n<34;n++){
-     const q=n/33;
-     field.beginPath();
-     field.moveTo(-175,328+q*75);
-     field.bezierCurveTo(86,538-170*q,85,165+drift+q*328,330,255+q*102);
-     field.bezierCurveTo(560,343-q*125,596,511-q*290+sway,826,275-112*q);
-     field.bezierCurveTo(948,150-173*q,1081,14+q*365,1200,116+q*128);
-     field.stroke();
-   }
-   field.strokeStyle=mainInk;field.lineWidth=1.55;
-   for(let n=0;n<48;n++){
-     const q=n/47,arc=Math.sin(q*Math.PI);
-     field.beginPath();
-     field.moveTo(-188,430-140*q);
-     const first=165+q*278+drift,second=315-245*q+drift+arc*50;
-     const tilt=194-155*q+arc*15+sway;
-     field.bezierCurveTo(51,446+110*q,125,first-68+sway,326,first);
-     field.bezierCurveTo(527,first+68-sway,610,second+tilt,756,second);
-     field.bezierCurveTo(902,second-tilt,1044,135+260*q,1200,252+q*42);
-     field.stroke();
-   }
-   field.beginPath();
-   field.moveTo(marks[0].x,marks[0].y);
-   for(let i=1;i<marks.length;i++){
-     const a=marks[i-1],b=marks[i];
-     const dy1=(b.y-(marks[i-2]||a).y)/(i===1?3:6);
-     const dy2=((marks[i+1]||b).y-a.y)/(i===marks.length-1?3:6);
-     field.bezierCurveTo(a.x+(b.x-a.x)/3,a.y+dy1,b.x-(b.x-a.x)/3,b.y-dy2,b.x,b.y);
-   }
-   field.lineWidth=9;field.strokeStyle='#f7f5eec9';field.stroke();
-   field.lineWidth=4;field.strokeStyle='#254c80';field.stroke();
- }
  const ecg=new Path2D('M575 316 H586 L591 309 L597 327 L604 294 L611 336 L617 316 H631');
  function glow(x,y,r,color,a){
   if(a<.005)return;
@@ -385,7 +317,7 @@
  const random=()=> (seed=seed*16807%2147483647)/2147483647;
  const dust=Array.from({length:145},(_,i)=>[i%streams.length,random(),.028+.044*random(),.65+random()*1.55,random()*63-32]);
  function draw(){
-  if(day){dataWaves();return;}
+  if(day)return;
   ctx.clearRect(0,0,w,h);
   const blue='#67ebff',violet='#ed9eff';
   const age=t-burst,beat=(t%3.7),bloom=Math.max(Math.exp(-age*3.2),.45*Math.exp(-beat*2.5));
@@ -421,10 +353,11 @@
  }
  function update(){
   cancelAnimationFrame(request);
-  if(!paused&&onScreen&&!document.hidden)request=requestAnimationFrame(animate);
+  if(!day&&!paused&&onScreen&&!document.hidden)request=requestAnimationFrame(animate);
   motion.setAttribute('aria-label',motion.title=paused?'Play illustration':'Pause illustration');
   motion.querySelector('path').setAttribute('d',paused?'M5 3L17 10 5 17Z':'M5 4h3v12H5zM12 4h3v12h-3z');
   chip.disabled=paused;
+  root.classList.toggle('pause-library',paused);
  }
  motion.hidden=false;
  motion.addEventListener('click',()=>{paused=!paused;update()});
@@ -439,6 +372,128 @@
  scene.addEventListener('pointerleave',()=>{pointer=null});
  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;update()}).observe(scene.parentElement);
  document.addEventListener('visibilitychange',update);
- document.addEventListener('palettechange',()=>{day=root.dataset.theme==='light';burst=-10;draw()});
+ document.addEventListener('palettechange',()=>{day=root.dataset.theme==='light';burst=-10;draw();update()});
  draw();update();
+})();
+// Project Library. Capture the same project content before visitors change
+// the CMS cohort selector. Links retain their normal anchors without dialog support.
+(()=>{
+ const reader=document.querySelector('#reader');
+ if(!reader?.showModal)return;
+ const frame=reader.querySelector('.frame'), content=frame.querySelector('.contents');
+ const hint=document.querySelector('.library figcaption span'), defaultHint=hint.textContent;
+ const indexButton=document.getElementById('book-index');
+ const notes={
+  "rx": "Gross spending on selected GLP-1/GIP drugs, 2023–24",
+  "hospital": "Indiana hospitals with a heart failure readmission ratio",
+  "demo": "Share of allowed costs from 11 out of 300 members",
+  "retention": "Shoppers who returned within 90 days",
+  "flights": "Late arrivals for flights leaving Indianapolis from 6 pm",
+  "fhir": "Patients with final observations in the demo",
+  "costs": "Simulated tasks accepted on the first pass"
+};
+ const shelf=[...document.querySelectorAll('.volume')].map(book=>{
+   const study=document.querySelector(book.hash);
+   const stat=study.querySelector('.metric').cloneNode(true);
+   stat.querySelector('small')?.remove();
+   return {book,study,id:study.id,icon:book.querySelector('svg'),color:book.style.getPropertyValue('--book'),
+      title:study.querySelector('.stitle').textContent, stat:stat.textContent.trim(),
+      findings:[...study.querySelectorAll('.study-inner > section > h3,.study-inner > section > p')].map(p=>p.cloneNode(true))};
+ });
+ let current=-1;
+ function show(page,effect){
+   page.querySelector('h2').id='book-title';
+   content.replaceChildren(page);
+   if(!reader.open)reader.showModal();
+   frame.scrollTop=0;
+   content.querySelector('h2').focus({preventScroll:true});
+   if(effect&&!document.documentElement.classList.contains('pause-library')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+     const sheet=document.createElement('div');
+     sheet.className=effect;
+     sheet.setAttribute('aria-hidden','true');
+     sheet.onanimationend=sheet.onanimationcancel=()=>sheet.remove();
+     content.append(sheet);
+   }
+ }
+ function openIndex(){
+   current=-1;
+   reader.className='panel';
+   const page=document.getElementById('library-index').content.cloneNode(true);
+   const list=page.querySelector('.list');
+   shelf.forEach(({title,color,icon},i)=>{
+     const b=document.createElement('button');
+     b.type='button'; b.style.setProperty('--marker',color);
+     b.append(icon.cloneNode(true),title); b.onclick=()=>openBook(i);
+     list.append(b);
+   });
+   show(page);
+ }
+ function openBook(i,dir=0){
+   current=i;
+   const {study,id,icon,color,title,stat,findings}=shelf[i];
+   const page=document.getElementById('spread').content.cloneNode(true);
+   const pick=selector=>page.querySelector(selector);
+   reader.className='project book';
+   reader.style.setProperty('--cover',color);
+   pick('.feature .eyeh').prepend(icon.cloneNode(true));
+   pick('h2').textContent=title;
+   pick('.stat').textContent=stat;
+   pick('.stat-note').textContent=notes[id];
+   const figure=pick('figure');
+   if(id==='rx'){
+     pick('figcaption').textContent='Medicare Part D spending, before rebates';
+     const totals=JSON.parse(document.getElementById('spend-data').textContent).incretin.totals.split(' to ');
+     const values=totals.map(s=>Number(s.replace(/[^0-9.]/g,'')));
+     totals.forEach((total,n)=>{
+       const row=document.createElement('div');
+       row.className='bar';
+       row.innerHTML='<span></span><span class="track"><i></i></span><b></b>';
+       row.firstChild.textContent=String(2023+n);
+       row.querySelector('i').style.width=values[n]/Math.max(...values)*100+'%';
+       row.lastChild.textContent=total;
+       figure.append(row);
+     });
+   }else{
+     pick('figcaption').textContent=study.querySelector('figcaption').textContent;
+     study.querySelectorAll('.plot .bar').forEach(bar=>figure.append(bar.cloneNode(true)));
+   }
+   pick('.details .eyeh').textContent=study.querySelector('.datatype').textContent;
+   findings.forEach(node=>pick('.insights').append(node.cloneNode(true)));
+   study.querySelectorAll('.acts a').forEach((a,n)=>{
+     const link=a.cloneNode(true);
+     link.target='_blank';link.rel='noopener';
+     if(!n)link.className='primary';
+     else link.prepend(document.querySelector('.heroacts .gh').cloneNode(true));
+     pick('.actions').append(link);
+   });
+   show(page,dir===0?'opening':dir===1?'turn':'turn reverse');
+ }
+ function move(dir){openBook((current+dir+shelf.length)%shelf.length,dir)}
+ indexButton.hidden=false;
+ indexButton.onclick=openIndex;
+ shelf.forEach(({book,title},i)=>{
+   book.setAttribute('aria-haspopup','dialog');
+   book.addEventListener('click',e=>{
+     if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+     e.preventDefault();openBook(i);
+   });
+   book.addEventListener('focus',()=>hint.textContent=title);
+   book.addEventListener('blur',()=>hint.textContent=defaultHint);
+   book.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hint.textContent=title});
+   book.addEventListener('pointerleave',()=>hint.textContent=defaultHint);
+ });
+ reader.addEventListener('click',e=>{
+   if(e.target===reader||e.target.closest('.close'))reader.close();
+   else if(e.target.closest('[data-index]'))openIndex();
+   else if(e.target.closest('[data-shift]'))move(Number(e.target.closest('[data-shift]').dataset.shift));
+ });
+ reader.addEventListener('keydown',e=>{
+   if(current<0||e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();move(e.key==='ArrowRight'?1:-1);
+ });
+ reader.addEventListener('close',()=>{
+   if(reader.open)return; // Ignore a queued close if the next volume is already open.
+   current=-1;content.replaceChildren();hint.textContent=defaultHint;
+ });
+ window.addEventListener('hashchange',()=>{if(reader.open)reader.close()});
 })();
