@@ -1,8 +1,8 @@
 # Portfolio artwork
 
-The homepage uses the same generated circuit-board portrait in two WebP sizes. The small illustrated avatar is based on Devaharsha's photo. The heartbeat and illuminated traces are illustrative animation, not medical measurements. The project sphere links to five independent studies.
+The dark theme uses a generated circuit-board portrait. The light theme uses a separate AI-generated engraving of a human profile, microchip and sun, served in two WebP sizes. The moving signal in each theme follows paths drawn for that illustration. The small illustrated avatar is based on Devaharsha's photo. The heartbeat and illuminated traces are illustrative animation, not medical measurements. The project sphere links to seven case studies.
 
-DM Sans, DM Mono and Space Grotesk are served locally under the [SIL Open Font License](fonts/LICENSES.txt).
+DM Sans, DM Mono and Space Grotesk are served locally under the [SIL Open Font License](fonts/LICENSES.txt). The light theme also uses locally hosted [Fraunces](fonts/Fraunces-OFL.txt) regular and italic under the SIL Open Font License.
 
 ## Previous analyst workspace background
 
