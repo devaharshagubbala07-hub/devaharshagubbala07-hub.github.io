@@ -66,4 +66,4 @@ Requires Python 3.11+ and Node.js. Checks local links, anchors, assets, JSON and
 
 GitHub Pages publishes the root of `main`. Keep `.nojekyll`. The claims `demo/` mirrors the dashboard in `healthcare-claims-analytics`; prescription and AI project pages mirror their analysis repositories. Keep copies aligned when changing them.
 
-The profile illustration, animated circuit traces and project sphere are decorative. The charts in the project descriptions use the data identified for each project. [Artwork and font credits](assets/README.md).
+The [Living Ecosystem light theme](https://devaharshagubbala07-hub.github.io/?theme=light) pairs a branching tree with the dark theme’s circuit portrait. Both illustrations are decorative. Select any point on the project sphere to open its case study. The charts in the project descriptions use the data identified for each project. [Artwork and font credits](assets/README.md).

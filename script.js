@@ -2,7 +2,11 @@
  const root=document.documentElement,selector=document.getElementById('theme');
  function reflect(){
   const name=root.dataset.theme==='light'?'Switch to dark mode':'Switch to light mode';
-  document.querySelector('meta[name="theme-color"]').content=root.dataset.theme==='light'?'#f3efe4':'#030611';
+  document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
+  const trigger=document.querySelector('.processor');
+  const light=root.dataset.theme==='light';
+  trigger.title=light?'Light up the branches':'Send a pulse';
+  trigger.setAttribute('aria-label',light?'Light up the branches':'Send a pulse through the brain circuits');
   selector.setAttribute('aria-label',name);selector.title=name;
  }
  selector.addEventListener('click',()=>{
@@ -78,7 +82,7 @@
     g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');
     dot(c,x,y,r,g);
   }
-  let daylight=false;const R=389;const rings=[
+  let daylight=false,leaf,earth,paper;const R=389;const rings=[
     [665,189,-.43,'#56dfec',.60],
     [635,185,-.43,'#7bafed',.28],
     [580,305,.58,'#989cff',.32],
@@ -87,12 +91,16 @@
   function orbit(c,ring,start,end){
     const [a,b,tilt,color,opacity]=ring;
     c.beginPath();c.ellipse(0,0,a,b,tilt,start,end);
-    c.lineWidth=1.6;c.strokeStyle=daylight?(tilt===-.43?'#ac4925':'#1b564f'):color;c.globalAlpha=opacity;c.stroke();c.globalAlpha=1;
+    c.lineWidth=1.6;c.strokeStyle=daylight?(tilt===-.43?earth:leaf):color;c.globalAlpha=opacity;c.stroke();c.globalAlpha=1;
   }
   // Parallel ink contours follow the same sphere and orbits as the night sky.
   function paperSphere(){
+    const palette=getComputedStyle(document.documentElement);
+    leaf=palette.getPropertyValue('--pop').trim();
+    earth=palette.getPropertyValue('--hot').trim();
+    paper=palette.getPropertyValue('--bg').trim();
     rings.forEach(r=>orbit(ctx,r,Math.PI,tau));
-    dot(ctx,0,0,R,'#efeada');
+    dot(ctx,0,0,R,paper);
     ctx.save();
     ctx.beginPath();ctx.arc(0,0,R,0,tau);ctx.clip();ctx.rotate(-.42);
     for(let j=-31;j<=31;j++){
@@ -106,14 +114,14 @@
         ctx.lineTo(x*R,y*R);
       }
       ctx.lineWidth=2.8+3.7*pow(.5+.5*sin(5*lat+.9),2);
-      ctx.strokeStyle='#1a5750';ctx.stroke();
+      ctx.strokeStyle=leaf;ctx.stroke();
     }
     ctx.restore();
-    ctx.beginPath();ctx.arc(0,0,R,0,tau);ctx.lineWidth=3;ctx.strokeStyle='#144b44';ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,R,0,tau);ctx.lineWidth=3;ctx.strokeStyle=leaf;ctx.stroke();
     rings.forEach(r=>orbit(ctx,r,0,Math.PI));
     for(const [x,y] of [[-455,-214],[426,296],[193,-456]]){
       ctx.beginPath();ctx.moveTo(x-14,y);ctx.lineTo(x+14,y);ctx.moveTo(x,y-14);ctx.lineTo(x,y+14);
-      ctx.lineWidth=2.4;ctx.strokeStyle='#90502b';ctx.stroke();
+      ctx.lineWidth=2.4;ctx.strokeStyle=earth;ctx.stroke();
     }
   }
   function prepareArt(){
@@ -197,7 +205,7 @@
       const y=a*cos(angle)*sin(t)+b*sin(angle)*cos(t);
       if(angle>Math.PI&&x*x+y*y<R*R)return;
       if(daylight){
-        dot(context,x,y,12,'#f3efe4');dot(context,x,y,8,i%2?'#144b44':'#bd5327');return;
+        dot(context,x,y,12,paper);dot(context,x,y,8,i%2?leaf:earth);return;
       }
       const color=i%2?'#a994ff':'#79fff6';
       glow(context,x,y,33,color);dot(context,x,y,5.2,'#e4fbff');
@@ -291,32 +299,20 @@
   'M699 654 C800 452 838 639 968 600 S1146 461 1392 505',
   'M696 721 Q798 614 921 659 T1204 664 T1431 618'
  ].map(route);
- // Positions measured in the 1402 × 1122 print, independent of the dark circuit paths.
- const wires=[
-   'M667 346 H726 C773 346 790 441 870 434 S967 363 1025 375',
-   'M667 374 H713 C754 374 796 502 950 514 S1094 425 1226 448',
-   'M666 411 C750 404 786 587 954 581',
-   'M665 434 C733 447 805 698 970 649 S1148 528 1321 570 L1379 582',
-   'M576 311 V247 Q576 218 603 204 L640 185',
-   'M514 386 C462 386 477 456 392 453 S344 605 224 570',
-   'M590 462 V517 C590 585 679 561 665 624 S492 693 550 853'
- ].map(route);
- function paperPulse(){
+ // Gold seed points on the 1402 × 1122 canopy. Use the same clock and
+ // motion controls as the circuit portrait, with a softer pulse for daylight.
+ const branches=[[212,254],[419,190],[482,42],[1050,101],[1100,189],[1174,459],
+                 [962,656],[276,609],[539,332],[622,431],[814,467],[1006,368],[1125,188]];
+ function canopyPulse(){
    ctx.save();ctx.scale(w/1402,h/1122);
    const age=t-burst;
-   for(const [i,path] of wires.entries()){
-     const u=age<2.2?(age-i*.055)/1.8:(t/4.8+i*.337)%1;
-     if(u<=0||u>=1)continue;
-     const p=path(u),a=Math.min(1,9*u,9*(1-u));
-     dot(p.x,p.y,age<2.2?11:8,'#fbf5e8',a);
-     dot(p.x,p.y,age<2.2?8:5.7,'#b4451b',a);
-   }
-   if(pointed||age<1.8){
-     ctx.globalAlpha=age<1.8?1-age/1.8:.75;
-     const d=age<1.8?68+age*28:69;
-     ctx.beginPath();ctx.roundRect(589-d,390-d,2*d,2*d,13);
-     ctx.strokeStyle='#be4a1c';ctx.lineWidth=5;ctx.stroke();
-   }
+   const lift=age<2?Math.sin(age*Math.PI/2):0;
+   branches.forEach(([x,y],i)=>{
+     const a=Math.pow(.5+.5*Math.sin(t*1.4+i*53),4);
+     const size=lift*14+a*12;
+     dot(x,y,9+size,'#ebaf32',.15+a*.65);
+     dot(x,y,3+size*.4,'#ad6909',Math.max(a,lift));
+   });
    ctx.restore();
  }
  const ecg=new Path2D('M575 316 H586 L591 309 L597 327 L604 294 L611 336 L617 316 H631');
@@ -343,7 +339,7 @@
  const dust=Array.from({length:145},(_,i)=>[i%streams.length,random(),.028+.044*random(),.65+random()*1.55,random()*63-32]);
  function draw(){
   ctx.clearRect(0,0,w,h);
-  if(day){paperPulse();return;}
+  if(day){canopyPulse();return;}
   const blue=day?'#005991':'#67ebff',violet=day?'#7b31c0':'#ed9eff';
   const age=t-burst,beat=(t%3.7),bloom=Math.max(Math.exp(-age*3.2),.45*Math.exp(-beat*2.5));
   const bright=day?'#122269':'#edfeff';
@@ -396,6 +392,6 @@
  scene.addEventListener('pointerleave',()=>{pointer=null});
  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;update()}).observe(scene);
  document.addEventListener('visibilitychange',update);
- document.addEventListener('palettechange',()=>{day=root.dataset.theme==='light';draw()});
+ document.addEventListener('palettechange',()=>{day=root.dataset.theme==='light';burst=-10;draw()});
  draw();update();
 })();
