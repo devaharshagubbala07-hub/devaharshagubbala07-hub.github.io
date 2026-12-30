@@ -622,10 +622,9 @@ body:has(#reader[open]){overflow:hidden}
 
 /* First visit: the two portfolio themes meet at the center of the heading. */
 :root[data-welcome]{overflow:hidden}
-#welcome{display:none;position:fixed;inset:0;z-index:20;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;margin:0;overflow:auto;overscroll-behavior:contain;background:#030611;color:#f7faff;opacity:1;transition:opacity .32s ease}
+#welcome{display:none;position:fixed;inset:0;z-index:20;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;margin:0;overflow:auto;overscroll-behavior:contain;background:#030611;color:#f7faff}
 [data-welcome] #welcome{display:block}
 #welcome::backdrop{background:transparent}
-#welcome.leaving{opacity:0;pointer-events:none}
 .entrance{
  --axis:50%;--space:clamp(24px,4.3vw,90px);--milk:#fff8ec;--copper:#842d1d;--crystal:#90e8ff;
  display:grid;grid-template-columns:var(--axis) 1fr;grid-template-rows:auto auto 1fr;min-height:100%;
@@ -660,9 +659,9 @@ body:has(#reader[open]){overflow:hidden}
 .mind-preview img,.mind-preview canvas{position:absolute;display:block;inset:0;width:100%;height:100%}
 .shelf-preview{container-type:inline-size;width:min(86%,52svh,640px);transform:translateY(3.5%)}
 .shelf-preview .bookcase{position:relative;width:100%}
-.shelf-preview .shelf-base{left:-6%;right:-6%}
+.entry-art .shelf-preview .shelf-base{left:-6%;right:-6%}
 .shelf-preview .shelf-base:before{left:0}
-.shelf-preview .shelf{translate:3.3% 0}
+.entry-art .shelf-preview .shelf{translate:3.3% 0}
 .shelf-preview .volume{animation:arrange .8s cubic-bezier(.2,.7,.3,1) both}
 .shelf-preview .volume:nth-child(2n){animation-delay:.09s}
 .shelf-preview .volume:nth-child(3n){animation-delay:.17s}
@@ -747,3 +746,44 @@ body:has(#reader[open]){overflow:hidden}
  #welcome .pathway .entry-art,#welcome .volume .binding{transform:none}
 }
 @media(forced-colors:active){.enter-mode{border:1px solid}.pathway{border:1px solid}}
+
+/* The two short DG introductions only run on an explicit theme choice. */
+#welcome.playing{background:transparent;overflow:hidden}
+#welcome.playing .entrance{position:absolute;inset:0;z-index:2;animation:fade-greeting .15s ease-out both;pointer-events:none}
+@keyframes fade-greeting{to{opacity:0;visibility:hidden}}
+.intro-stage,.intro-visual,.intro-visual canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.intro-visual{pointer-events:none;perspective:1900px}
+#skip-intro{position:absolute;top:max(14px,env(safe-area-inset-top));right:clamp(16px,4.3vw,90px);z-index:4;min-height:44px;padding:0 15px;display:flex;align-items:center;gap:9px;border-radius:24px;background:#050e24d9;color:#f1f5ff;border:1px solid #e9efff40;font-size:.9rem;font-weight:700}
+[data-theme=light] #skip-intro{background:#fff8ecf2;color:#672414;border-color:#8b503e57}
+#skip-intro:hover{text-decoration:underline;text-underline-offset:4px}
+[data-theme=light] .intro-visual{background:radial-gradient(ellipse at 45% 33%,#fffdf4,#fcf0dd 59%,#efd8bb)}
+[data-theme=light] .intro-visual:before{content:'';position:absolute;inset:0;background:url(assets/cloth.svg);mix-blend-mode:multiply;opacity:.12}
+.folio{
+ --binding:#69201c;--foil:#f8d38a;--page:#fff9eb;
+ position:absolute;left:50%;top:50%;width:min(44vw,45vh,430px);aspect-ratio:.73;
+ transform-origin:left center;transform-style:preserve-3d;
+}
+.folio-leaf,.folio-leaf>div,.folio-endpaper{position:absolute;inset:0;transform-origin:left center;border-radius:1.3% 3% 3% 1.3%/1.1% 2% 2% 1.1%}
+.folio-leaf{transform-style:preserve-3d}
+.folio-leaf>div,.folio-endpaper{display:grid;place-items:center;backface-visibility:hidden;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,#93603e66,#d3ae7730 5%,transparent 18%,#fff4d921 94%,#bc95682b),var(--page);box-shadow:inset 0 0 0 1px #6335143b,0 1px 4px #773b131a}
+.folio-leaf>div:after,.folio-endpaper:after{content:'';position:absolute;inset:0;background:url(assets/cloth.svg);mix-blend-mode:multiply;opacity:.13;pointer-events:none}
+.folio-leaf>div:nth-child(2){transform:rotateY(180deg);transform-origin:center}
+.folio-leaf:not(.folio-cover)>div:before{
+ content:'';position:absolute;inset:14% 13%;background:linear-gradient(#934326,#934326) center 0/35% 2% no-repeat,repeating-linear-gradient(transparent 0 5%,#957a55 5.2% 5.7%) center bottom/100% 91% no-repeat;opacity:.37
+}
+.folio-endpaper,.folio-cover>div:nth-child(2){box-shadow:0 0 0 3px var(--binding),2px 6px 0 #d0aa77,3px 9px 0 var(--binding),0 24px 42px -9px #66390973;container-type:inline-size}
+.folio-endpaper+.folio-leaf:not(.folio-cover)>div:nth-child(2):before{position:static;opacity:calc(.78 * var(--print-opacity,1));background:none;content:'DG';font:italic 400 19cqw Fraunces,Georgia,serif;letter-spacing:-.09em;color:var(--binding)}
+.folio-endpaper{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%}
+.folio-title{opacity:var(--print-opacity,1);font:400 10cqw/1.1 Fraunces,Georgia,serif;color:#401810;letter-spacing:-.06em}
+.folio-title em{color:#842d1d}
+@media(max-width:740px){.folio .shelf-base{left:-4%;right:-4%}.folio .foil{font-size:4.25cqw}}
+.folio .folio-shelf{width:86%;transform:none}
+.folio .folio-shelf .volume{animation:none}
+.folio-cover .folio-board{
+ color:var(--foil);container-type:inline-size;
+ background:linear-gradient(90deg,#240305a6,transparent 1.8%,#ffa57c3d 3%,#27050685 5%,#ffc79e22 6%,transparent 7.5%,transparent 98%,#27030866),linear-gradient(136deg,#8b3c30,#722521 48%,#471213);
+ box-shadow:inset 0 0 0 1px #471511, inset 0 2px 2px #ffd49699,2px 3px 5px #42241540
+}
+.folio-cover .folio-board:after{opacity:.86;mix-blend-mode:overlay}
+.book-stamp{position:absolute;width:89%;height:96%;left:8%;top:2%;filter:drop-shadow(0 1px 1px #1f0607)}
+.folio-board span{font:400 38cqw/.98 Fraunces,Georgia,serif;letter-spacing:-.1em;margin-left:2%;background:linear-gradient(120deg,#cf9340,#fff0b6 38%,#d39a4b 68%,#ffe799);background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #1e0606)}
