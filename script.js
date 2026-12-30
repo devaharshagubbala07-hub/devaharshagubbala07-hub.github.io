@@ -1,22 +1,70 @@
 (()=>{
  const root=document.documentElement,selector=document.getElementById('theme');
+ const welcome=document.getElementById('welcome');
  function reflect(){
   const name=root.dataset.theme==='light'?'Switch to dark mode':'Switch to light mode';
   document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
   selector.setAttribute('aria-label',name);selector.title=name;
  }
- selector.addEventListener('click',()=>{
-  root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
+ function choose(theme){
+  root.dataset.theme=theme;
+  try {localStorage.setItem('dg-theme',theme)} catch {}
   reflect();
   document.dispatchEvent(new Event('palettechange'));
-  // A shared light preview never overrides the next manual selection.
   const url=new URL(location.href);
-  if(url.searchParams.get('theme')==='light'){
-    url.searchParams.delete('theme');
-    history.replaceState(history.state,'',url);
+  if(url.searchParams.has('theme')||url.searchParams.has('welcome')){
+   url.searchParams.delete('theme');
+   url.searchParams.delete('welcome');
+   try {history.replaceState(history.state,'',url)} catch {}
   }
- });
+ }
+ selector.addEventListener('click',()=>choose(root.dataset.theme==='light'?'dark':'light'));
  reflect();selector.hidden=false;
+ if(!root.hasAttribute('data-welcome'))return;
+ if(!welcome.showModal){root.removeAttribute('data-welcome');return}
+
+ // Use the real book bindings without duplicating any links in the preview.
+ const replica=document.querySelector('.library .bookcase').cloneNode(true);
+ replica.querySelectorAll('a').forEach(link=>{
+  const spine=document.createElement('span');
+  spine.className=link.className;
+  spine.style.cssText=link.style.cssText;
+  spine.append(...link.childNodes);
+  link.replaceWith(spine);
+ });
+ welcome.querySelector('.shelf-preview').append(replica);
+ const canvas=document.getElementById('traces');
+ function enter(theme,deepLink=false){
+  if(welcome.classList.contains('leaving'))return;
+  welcome.classList.add('leaving');
+  if(!deepLink)choose(theme);
+  function finish(){
+   document.querySelector('.visual').append(canvas);
+   welcome.close();
+   root.removeAttribute('data-welcome');
+   welcome.remove();
+   if(!deepLink){
+    const title=document.getElementById('name');
+    title.tabIndex=-1;
+    title.focus({preventScroll:true});
+   }
+  }
+  if(deepLink||matchMedia('(prefers-reduced-motion:reduce)').matches)finish();
+  else setTimeout(finish,340);
+ }
+ welcome.addEventListener('click',e=>{
+  const link=e.target.closest('[data-choice]');
+  if(!link||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();
+  enter(link.dataset.choice);
+ });
+ welcome.addEventListener('cancel',e=>{e.preventDefault();enter('dark')});
+ window.addEventListener('hashchange',()=>{if(welcome.open)enter(null,true)},{once:true});
+ welcome.showModal();
+ // Let the circuit renderer attach to the original scene before borrowing its canvas.
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(welcome.open)welcome.querySelector('.mind-preview').append(canvas);
+ },{once:true});
 })();
 
 (() => {
@@ -392,7 +440,7 @@
   "fhir": "Patients with final observations in the demo",
   "costs": "Simulated tasks accepted on the first pass"
 };
- const shelf=[...document.querySelectorAll('.volume')].map(book=>{
+ const shelf=[...document.querySelectorAll('.library .volume')].map(book=>{
    const study=document.querySelector(book.hash);
    const stat=study.querySelector('.metric').cloneNode(true);
    stat.querySelector('small')?.remove();

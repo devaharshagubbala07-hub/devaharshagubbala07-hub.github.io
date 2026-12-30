@@ -18,12 +18,21 @@
   <link rel="preload" as="font" href="assets/fonts/space-grotesk-700.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans-400.woff" type="font/woff" crossorigin>
   <script>
-    if (new URLSearchParams(location.search).get('theme') === 'light') {
-      document.documentElement.dataset.theme = 'light';
-    }
+    (() => {
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const direct = params.get('theme');
+      let saved;
+      try { saved = localStorage.getItem('dg-theme'); } catch {}
+      const valid = t => t === 'dark' || t === 'light';
+      if (valid(direct)) root.dataset.theme = direct;
+      else if (!location.hash && (params.get('welcome') === '1' || !valid(saved))) {
+        root.setAttribute('data-welcome','');
+      } else if (valid(saved)) root.dataset.theme = saved;
+    })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=library-1">
-  <script defer src="script.js?v=library-1"></script>
+  <link rel="stylesheet" href="styles.css?v=welcome-1">
+  <script defer src="script.js?v=welcome-1"></script>
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -50,7 +59,34 @@
       }
     </script>
 </head>
-<body id="top"><a class="skip" href="#main-content">Skip to content</a><header class="shell top"><a class="brand" href="#top" aria-label="Devaharsha Gubbala home"><span class="mini" aria-hidden="true"><img alt="" src="assets/avatar-144.webp"></span>DG</a>
+<body id="top">
+<dialog id="welcome" aria-labelledby="greeting" aria-describedby="invitation">
+  <div class="entrance">
+    <div class="entry-nav">
+      <div class="signature"><span class="mini" aria-hidden="true"><img alt="" src="assets/avatar-144.webp"></span>Devaharsha Gubbala</div>
+      <a href="?theme=dark" class="bypass" data-choice="dark">Skip to portfolio <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <div class="entry-intro">
+      <h2 id="greeting" tabindex="-1" autofocus><span>Welcome to</span> <em>my portfolio.</em></h2>
+      <p id="invitation"><span>One analyst. Two perspectives.</span> <span>Choose your experience.</span></p>
+    </div>
+    <a class="pathway midnight" href="?theme=dark" data-choice="dark" aria-label="The Digital Mind — Enter dark mode">
+     <div class="entry-content">
+      <div class="entry-art" aria-hidden="true"><div class="mind-preview"><img src="assets/brain-1396.webp" srcset="assets/brain-780.webp 780w, assets/brain-1396.webp 1396w" sizes="(max-width:740px) min(93vw,510px), min(56vw,780px)" width="1396" height="1127" alt=""></div></div>
+      <div class="path-label">The Digital Mind</div>
+      <div class="enter-mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.7A9.6 9.6 0 0 1 9.3 3.1 9.3 9.3 0 1 0 20.9 14.7Z"/></svg>Enter dark mode<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div>
+     </div>
+    </a>
+    <a class="pathway morning" href="?theme=light" data-choice="light" aria-label="The Project Library — Enter light mode">
+     <div class="entry-content">
+      <div class="entry-art" aria-hidden="true"><div class="shelf-preview"></div></div>
+      <div class="path-label">The Project <em>Library</em></div>
+      <div class="enter-mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>Enter light mode<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div>
+     </div>
+    </a>
+  </div>
+</dialog>
+<a class="skip" href="#main-content">Skip to content</a><header class="shell top"><a class="brand" href="#top" aria-label="Devaharsha Gubbala home"><span class="mini" aria-hidden="true"><img alt="" src="assets/avatar-144.webp"></span>DG</a>
 <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav><div class="utilities"><button type="button" id="theme" aria-label="Switch to light mode" hidden>
  <svg viewBox="0 0 24 24" class="day" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
  <svg viewBox="0 0 24 24" class="night" aria-hidden="true"><path d="M20.9 14.7A9.6 9.6 0 0 1 9.3 3.1 9.3 9.3 0 1 0 20.9 14.7Z"/></svg>
