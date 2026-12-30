@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="pattern">
+<html lang="en" class="pattern" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,9 +17,13 @@
   <link rel="icon" href="favicon.svg?v=neural" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/fonts/space-grotesk-700.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans-400.woff" type="font/woff" crossorigin>
-  <script>(()=>{let t='dark';try{const saved=localStorage.getItem('dg-neural-theme');if(['light','dark'].includes(saved))t=saved}catch{}if(new URLSearchParams(location.search).get('theme')==='light')t='light';document.documentElement.dataset.theme=t})();</script>
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'light') {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
   <link rel="stylesheet" href="styles.css?v=living-1">
-  <script defer src="script.js?v=living-1"></script>
+  <script defer src="script.js?v=living-2"></script>
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",

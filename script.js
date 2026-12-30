@@ -12,7 +12,6 @@
  selector.addEventListener('click',()=>{
   root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
   reflect();
-  try{localStorage.setItem('dg-neural-theme',root.dataset.theme)}catch{}
   document.dispatchEvent(new Event('palettechange'));
   // A shared light preview never overrides the next manual selection.
   const url=new URL(location.href);
