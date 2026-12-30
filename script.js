@@ -3,10 +3,6 @@
  function reflect(){
   const name=root.dataset.theme==='light'?'Switch to dark mode':'Switch to light mode';
   document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
-  const trigger=document.querySelector('.processor');
-  const light=root.dataset.theme==='light';
-  trigger.title=light?'Light up the branches':'Send a pulse';
-  trigger.setAttribute('aria-label',light?'Light up the branches':'Send a pulse through the brain circuits');
   selector.setAttribute('aria-label',name);selector.title=name;
  }
  selector.addEventListener('click',()=>{
@@ -298,21 +294,73 @@
   'M699 654 C800 452 838 639 968 600 S1146 461 1392 505',
   'M696 721 Q798 614 921 659 T1204 664 T1431 618'
  ].map(route);
- // Gold seed points on the 1402 × 1122 canopy. Use the same clock and
- // motion controls as the circuit portrait, with a softer pulse for daylight.
- const branches=[[212,254],[419,190],[482,42],[1050,101],[1100,189],[1174,459],
-                 [962,656],[276,609],[539,332],[622,431],[814,467],[1006,368],[1125,188]];
- function canopyPulse(){
-   ctx.save();ctx.scale(w/1402,h/1122);
-   const age=t-burst;
-   const lift=age<2?Math.sin(age*Math.PI/2):0;
-   branches.forEach(([x,y],i)=>{
-     const a=Math.pow(.5+.5*Math.sin(t*1.4+i*53),4);
-     const size=lift*14+a*12;
-     dot(x,y,9+size,'#ebaf32',.15+a*.65);
-     dot(x,y,3+size*.4,'#ad6909',Math.max(a,lift));
+ // The line connects annual CMS observations on a linear dollar scale.
+ // The much lighter strokes behind it are decorative and never move the marks.
+ const field=document.getElementById('wave-art').getContext('2d');
+ const keys=[...document.querySelectorAll('.wave-points button')];
+ const marks=keys.map((button,i)=>{
+   const y=.82-.60*Number(button.dataset.billions)/30;
+   button.style.setProperty('--y',100*y+'%');
+   const activate=()=>keys.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   button.addEventListener('click',activate);
+   button.addEventListener('focus',activate);
+   button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')activate()});
+   button.addEventListener('keydown',e=>{
+     let next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:keys.length-1}[e.key];
+     if(next==null)return;
+     e.preventDefault();
+     keys[Math.max(0,Math.min(keys.length-1,next))].focus();
    });
-   ctx.restore();
+   return {x:1000*(i+.5)/keys.length,y:600*y};
+ });
+ // Like the CSS canvas, each side extends 20% beyond the plotting area.
+ // Normalize to a 1000 × 600 chart in the middle of that canvas.
+ const sx=field.canvas.width/1400,sy=field.canvas.height/840;
+ field.setTransform(sx,0,0,sy,200*sx,120*sy);
+ function wash(stops){
+   const gradient=field.createLinearGradient(-170,0,1200,0);
+   for(const [offset,alpha] of stops)gradient.addColorStop(offset,'rgba(46,92,151,'+alpha+')');
+   return gradient;
+ }
+ const mainInk=wash([[0,0],[.13,.24],[.35,.67],[.53,.7],[.79,.78],[1,.13]]);
+ const fineInk=wash([[0,0],[.19,.23],[.52,.4],[.85,.38],[1,.08]]);
+ function dataWaves(){
+   field.clearRect(-200,-120,1400,840);
+   // Two fans of Bézier strokes form a moving engraving behind the trend.
+   const sway=18*Math.sin(t*.48),drift=16*Math.sin(t*.34+1.5);
+   field.lineWidth=1.28;
+   field.strokeStyle=fineInk;
+   for(let n=0;n<34;n++){
+     const q=n/33;
+     field.beginPath();
+     field.moveTo(-175,328+q*75);
+     field.bezierCurveTo(86,538-170*q,85,165+drift+q*328,330,255+q*102);
+     field.bezierCurveTo(560,343-q*125,596,511-q*290+sway,826,275-112*q);
+     field.bezierCurveTo(948,150-173*q,1081,14+q*365,1200,116+q*128);
+     field.stroke();
+   }
+   field.strokeStyle=mainInk;field.lineWidth=1.55;
+   for(let n=0;n<48;n++){
+     const q=n/47,arc=Math.sin(q*Math.PI);
+     field.beginPath();
+     field.moveTo(-188,430-140*q);
+     const first=165+q*278+drift,second=315-245*q+drift+arc*50;
+     const tilt=194-155*q+arc*15+sway;
+     field.bezierCurveTo(51,446+110*q,125,first-68+sway,326,first);
+     field.bezierCurveTo(527,first+68-sway,610,second+tilt,756,second);
+     field.bezierCurveTo(902,second-tilt,1044,135+260*q,1200,252+q*42);
+     field.stroke();
+   }
+   field.beginPath();
+   field.moveTo(marks[0].x,marks[0].y);
+   for(let i=1;i<marks.length;i++){
+     const a=marks[i-1],b=marks[i];
+     const dy1=(b.y-(marks[i-2]||a).y)/(i===1?3:6);
+     const dy2=((marks[i+1]||b).y-a.y)/(i===marks.length-1?3:6);
+     field.bezierCurveTo(a.x+(b.x-a.x)/3,a.y+dy1,b.x-(b.x-a.x)/3,b.y-dy2,b.x,b.y);
+   }
+   field.lineWidth=9;field.strokeStyle='#f7f5eec9';field.stroke();
+   field.lineWidth=4;field.strokeStyle='#254c80';field.stroke();
  }
  const ecg=new Path2D('M575 316 H586 L591 309 L597 327 L604 294 L611 336 L617 316 H631');
  function glow(x,y,r,color,a){
@@ -330,20 +378,20 @@
   glow(p.x,p.y,r*5,tint,.8*f);
   for(let j=11;j>=0;j--){
    const q=route(u-j*step);
-   dot(q.x,q.y,r*(1-j/14),j<2?(day?'#14065c':'#ffffff'):tint,f*(1-j/12));
+   dot(q.x,q.y,r*(1-j/14),j<2?'#ffffff':tint,f*(1-j/12));
   }
  }
  let seed=743;
  const random=()=> (seed=seed*16807%2147483647)/2147483647;
  const dust=Array.from({length:145},(_,i)=>[i%streams.length,random(),.028+.044*random(),.65+random()*1.55,random()*63-32]);
  function draw(){
+  if(day){dataWaves();return;}
   ctx.clearRect(0,0,w,h);
-  if(day){canopyPulse();return;}
-  const blue=day?'#005991':'#67ebff',violet=day?'#7b31c0':'#ed9eff';
+  const blue='#67ebff',violet='#ed9eff';
   const age=t-burst,beat=(t%3.7),bloom=Math.max(Math.exp(-age*3.2),.45*Math.exp(-beat*2.5));
-  const bright=day?'#122269':'#edfeff';
+  const bright='#edfeff';
   focus+=(Number(pointed)-focus)*.14;
-  glow(cx,cy,156,day?'#6793ff':'#6450ff',.08+.36*bloom+.12*focus);
+  glow(cx,cy,156,'#6450ff',.08+.36*bloom+.12*focus);
   glow(cx,cy,63,blue,.09+.38*bloom+.12*focus);
   ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.globalAlpha=.87+.13*focus;
   ctx.strokeStyle=bright;ctx.shadowColor=blue;ctx.shadowBlur=8;ctx.lineWidth=4+1.1*bloom;ctx.stroke(ecg);
@@ -389,7 +437,7 @@
   pointer={x:(e.clientX-box.left)*w/box.width,y:(e.clientY-box.top)*h/box.height};
  });
  scene.addEventListener('pointerleave',()=>{pointer=null});
- if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;update()}).observe(scene);
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;update()}).observe(scene.parentElement);
  document.addEventListener('visibilitychange',update);
  document.addEventListener('palettechange',()=>{day=root.dataset.theme==='light';burst=-10;draw()});
  draw();update();

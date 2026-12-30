@@ -1,8 +1,10 @@
 # Portfolio artwork
 
-The dark theme uses a generated circuit-board portrait. The light theme, Living Ecosystem, uses an AI-generated tree with a brain-shaped canopy and a double-helix trunk. Each illustration is served in two WebP sizes. Activate the chip in dark mode or the tree in light mode to send a pulse. The heartbeat, circuitry and gold points are illustrative, not medical measurements. The small illustrated avatar is based on Devaharsha's photo. The project sphere links to seven case studies.
+The dark theme uses a generated circuit-board portrait served in two WebP sizes. Activate the chip to send a pulse. The heartbeat and traces are illustrative, not medical measurements. The small illustrated avatar is based on Devaharsha's photo. The project sphere links to seven case studies.
 
-DM Sans, DM Mono and Space Grotesk are served locally under the [SIL Open Font License](fonts/LICENSES.txt). The light theme also uses locally hosted [Fraunces](fonts/Fraunces-OFL.txt) regular under the SIL Open Font License.
+The Data Waves light theme draws a line through five annual totals from the [Medicare Part D analysis](../projects/prescription-spending/). Only the five markers represent observations. The smooth connector guides the eye; the animated curves behind it are decorative. Use the years to explore spending, and the pause button to stop motion.
+
+DM Sans, DM Mono and Space Grotesk are served locally under the [SIL Open Font License](fonts/LICENSES.txt). The light theme also uses locally hosted [Fraunces](fonts/Fraunces-OFL.txt) regular and italic under the SIL Open Font License.
 
 ## Previous analyst workspace background
 

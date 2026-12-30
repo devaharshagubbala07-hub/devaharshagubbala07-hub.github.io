@@ -22,8 +22,8 @@
       document.documentElement.dataset.theme = 'light';
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=living-1">
-  <script defer src="script.js?v=living-2"></script>
+  <link rel="stylesheet" href="styles.css?v=waves-1">
+  <script defer src="script.js?v=waves-1"></script>
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -64,7 +64,23 @@
     <p>I’m a reporting analyst at <strong>Merative</strong> in Indianapolis. When healthcare costs rise, I use claims to find out what changed: the number of visits, the cost per visit, or both.</p>
     <div class="heroacts"><a class="button" href="#projects">Explore projects</a><a href="https://github.com/devaharshagubbala07-hub"><svg aria-hidden="true" class="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.8-.25.8-.56v-2.2c-3.28.71-3.98-1.39-3.98-1.39-.54-1.37-1.31-1.74-1.31-1.74-1.07-.74.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.57-2.62-.3-5.38-1.31-5.38-5.84 0-1.3.46-2.35 1.22-3.18-.12-.3-.53-1.51.12-3.14 0 0 .99-.32 3.25 1.21a11.29 11.29 0 0 1 5.91 0c2.25-1.53 3.24-1.21 3.24-1.21.65 1.63.24 2.84.12 3.14.76.83 1.22 1.88 1.22 3.18 0 4.54-2.77 5.54-5.4 5.84.43.36.8 1.09.8 2.2v3.22c0 .31.21.68.81.56A11.8 11.8 0 0 0 12 .5Z"/></svg> GitHub</a></div>
    </div>
-   <div class="visual"><img src="assets/brain-1396.webp" srcset="assets/brain-780.webp 780w, assets/brain-1396.webp 1396w" sizes="(max-width:740px) min(93vw,510px), min(56vw,780px)" width="1396" height="1127" alt="A human profile made of blue and violet particles, with a luminous microchip at the center of a brain of fine circuits." fetchpriority="high"><img class="canopy" src="assets/ecosystem.webp" srcset="assets/ecosystem-800.webp 800w, assets/ecosystem.webp 1402w" sizes="(max-width:740px) min(82vw,510px), min(51vw,710px)" width="1402" height="1122" loading="lazy" alt="A tree with a brain-shaped canopy, a double-helix trunk and tiny gold data points among the branches."><canvas id="traces" aria-hidden="true"></canvas><button type="button" class="processor" title="Send a pulse" aria-label="Send a pulse through the brain circuits" disabled></button></div>
+   <div class="visual"><img src="assets/brain-1396.webp" srcset="assets/brain-780.webp 780w, assets/brain-1396.webp 1396w" sizes="(max-width:740px) min(93vw,510px), min(56vw,780px)" width="1396" height="1127" alt="A human profile made of blue and violet particles, with a luminous microchip at the center of a brain of fine circuits." fetchpriority="high"><canvas id="traces" aria-hidden="true"></canvas><button type="button" class="processor" title="Send a pulse" aria-label="Send a pulse through the brain circuits" disabled></button></div>
+   <figure class="waves" aria-label="Medicare Part D gross spending on selected GLP-1 and GIP drugs">
+     <div class="wave-field">
+       <canvas id="wave-art" width="1680" height="1008" aria-hidden="true"></canvas>
+       <div class="wave-points" role="group" aria-label="Select a year to see spending">
+       <button type="button" data-billions="7.02" aria-pressed="false" aria-label="2020: 7.02 billion dollars"><span class="wave-point"></span><span class="wave-year">2020</span></button>
+       <button type="button" data-billions="9.95" aria-pressed="false" aria-label="2021: 9.95 billion dollars"><span class="wave-point"></span><span class="wave-year">2021</span></button>
+       <button type="button" data-billions="13.91" aria-pressed="false" aria-label="2022: 13.91 billion dollars"><span class="wave-point"></span><span class="wave-year">2022</span></button>
+       <button type="button" data-billions="22.21" aria-pressed="false" aria-label="2023: 22.21 billion dollars"><span class="wave-point"></span><span class="wave-year">2023</span></button>
+       <button type="button" data-billions="27.51" aria-pressed="true" aria-label="2024: 27.51 billion dollars"><span class="wave-point"></span><span class="wave-year">2024</span></button>
+       </div>
+     </div>
+     <figcaption>
+       <span>Selected GLP-1/GIP drug spending</span>
+       <a href="projects/prescription-spending/" aria-label="Open the Medicare Part D spending analysis">Medicare Part D <span aria-hidden="true">↗</span></a>
+     </figcaption>
+   </figure>
    </div>
  </section>
 <section class="shell block" id="projects"><div id="more-projects"></div><div id="academic"></div>

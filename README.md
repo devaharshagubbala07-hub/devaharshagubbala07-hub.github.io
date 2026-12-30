@@ -66,4 +66,6 @@ Requires Python 3.11+ and Node.js. Checks local links, anchors, assets, JSON and
 
 GitHub Pages publishes the root of `main`. Keep `.nojekyll`. The claims `demo/` mirrors the dashboard in `healthcare-claims-analytics`; prescription and AI project pages mirror their analysis repositories. Keep copies aligned when changing them.
 
-The [Living Ecosystem light theme](https://devaharshagubbala07-hub.github.io/?theme=light) pairs a branching tree with the dark theme’s circuit portrait. Both illustrations are decorative. Select any point on the project sphere to open its case study. The charts in the project descriptions use the data identified for each project. [Artwork and font credits](assets/README.md).
+The [Data Waves light theme](https://devaharshagubbala07-hub.github.io/?theme=light) shows 2020–2024 Medicare Part D gross spending on selected GLP-1/GIP drugs. The default view remains the dark circuit portrait. Select a year in the light view or a project on the sphere in either theme. [Artwork and font credits](assets/README.md).
+
+When updating the spending data, refresh the year buttons in `index.html` from `cohorts.incretin` in [data.json](projects/prescription-spending/data.json). Each amount is `spend_cents / 100000000000`, rounded to two decimals in billions of dollars. Update the accessible labels with the same values and check the chart scale.
