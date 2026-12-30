@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer retention & revenue | Devaharsha Gubbala</title>
+<link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../study.css"><link rel="stylesheet" href="style.css">
+<script defer src="../study.js"></script><script defer src="dashboard.js"></script>
+</head><body>
+<header><a href="../../#retention">← Devaharsha Gubbala</a><a href="https://github.com/devaharshagubbala07-hub/devaharshagubbala07-hub.github.io/tree/main/projects/retention">SQL &amp; methods ↗</a></header>
+<main>
+<div class="intro"><div>
+<small>Online retail &nbsp; / &nbsp; United Kingdom &nbsp; / &nbsp; 2010–11</small>
+<h1>The second <em>purchase</em></h1>
+<p>How soon do shoppers come back, and how much do returning customers spend?</p></div>
+<svg viewBox="0 0 166 140" width="166" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="85" cy="70" r="67" fill="#f6decc" stroke="none"/>
+<path d="M48 50h74l8 70H39z" fill="#fff8ec"/><path d="M63 61V43a21 21 0 0142 0v18"/>
+<path d="M91 70a18 18 0 11-22 6m9-6H66v-12m0 12a18 18 0 0114-4" stroke-width="3"/>
+<path d="M137 22l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM20 78l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="currentColor"/>
+</svg></div>
+<p id="loading" role="status">Loading purchase history…</p>
+<div id="study" hidden>
+<div class="grid">
+<section><div class="row"><h2>Repeat buyers</h2>
+<div class="group" id="windows" role="group" aria-label="Repeat window"><button data-days="30">30 days</button><button data-days="60">60 days</button><button data-days="90">90 days</button></div></div>
+<div class="feature" id="headline" aria-live="polite"></div>
+<p class="note">Grouped by first observed purchase month. Each row has at least 90 days of follow-up.</p>
+<table><thead><tr><th>First seen</th><th>Buyers</th><th>30d</th><th>60d</th><th>90d</th></tr></thead><tbody id="cohorts"></tbody></table>
+<div class="row"><label class="note"><input id="trim" type="checkbox"> Exclude opening month</label><button class="download" id="cohortCSV">Cohorts ↓ CSV</button></div>
+</section>
+<section><div class="row"><h2>Gross sales</h2><select id="month" aria-label="Sales month"></select></div>
+<div id="sales" class="feature" aria-live="polite"></div>
+<p class="note">Select a bar to see the monthly split. First-month sales include every order in a buyer’s first observed month.</p>
+<div class="legend"><span>Prior-month buyers</span><span>First-month buyers</span></div>
+<div id="bars"></div>
+<p id="delta"></p><div class="row"><span class="note">12 complete months · GBP</span><button class="download" id="salesCSV">Sales ↓ CSV</button></div>
+</section>
+</div>
+<aside><small>Decision</small><h2>When should a win-back test start?</h2><p id="advice"></p></aside>
+<section>
+<div class="row"><h2>What was in the first basket?</h2><select id="sort" aria-label="Sort products by"><option value="buyers">Most buyers</option><option value="high">Highest repeat rate</option><option value="low">Lowest repeat rate</option></select></div>
+<p id="productsNote"></p>
+<div id="products"></div>
+<div class="row"><button id="more">Show 10 more</button><button id="itemCSV" class="download">All qualifying products ↓ CSV</button></div>
+</section>
+</div>
+<details><summary>Data, definitions &amp; limitations</summary>
+<p>Source: D. Chen (2015), <a href="https://doi.org/10.24432/C5BW33">Online Retail</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted into aggregate tables from 541,909 transaction lines, 1 Dec 2010 to 9 Dec 2011. This UK retailer serves customers in multiple countries, including wholesalers.</p>
+<p>396,337 of 527,725 positive, non-canceled merchandise lines had customer IDs. Gross sales exclude unlinked lines, returns, adjustments and non-merchandise codes. These are neither net sales nor profit.</p>
+<p>Repeat means another purchase on a later calendar day, within the chosen window. The opening month can include existing shoppers. Excluding it changes the cohort table and test audience only. Product rankings always use all nine eligible cohorts. A shopper can count for several products, and a return visit can involve any item.</p>
+<p>The sales split uses complete months through November 2011. Prior-month buyers first appeared in any earlier month. A growing pool of known shoppers and holiday seasonality can change that share independently of loyalty.</p>
+</details>
+</main><footer><a href="../../#projects">← All projects</a><span>Independent analysis · Devaharsha Gubbala</span></footer>
+</body></html>

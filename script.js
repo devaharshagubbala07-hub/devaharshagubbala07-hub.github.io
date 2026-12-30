@@ -19,7 +19,10 @@
   const filters = [...document.querySelectorAll('.filters button')];
   function filter(index) {
     filters.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
-    rows.forEach((row,i) => row.hidden = index===1 ? i>1 : index===2 && i<2);
+    rows.forEach(row => {
+      const isPublic = row.dataset.source === 'public';
+      row.hidden = (index===1 && !isPublic) || (index===2 && isPublic);
+    });
   }
   filters.forEach((b,i)=>b.addEventListener('click',()=>filter(i)));
   document.querySelector('.filters').hidden=false;

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Devaharsha Gubbala | Healthcare Data Analyst</title>
-  <meta name="description" content="I’m Devaharsha, a reporting analyst at Merative. Explore five interactive projects on prescription spending, hospital readmissions, claims and data quality.">
+  <meta name="description" content="I’m Devaharsha, a reporting analyst at Merative. Explore seven interactive projects covering healthcare, retail customer retention and flight reliability.">
   <meta name="theme-color" content="#030611">
   <meta property="og:title" content="Devaharsha Gubbala | Healthcare Data Analyst">
   <meta property="og:description" content="What drives healthcare spending? Explore my work with Medicare data, claims and healthcare reporting.">
@@ -18,8 +18,8 @@
   <link rel="preload" as="font" href="assets/fonts/space-grotesk-700.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-sans-400.woff" type="font/woff" crossorigin>
   <script>(()=>{let t='dark';try{const saved=localStorage.getItem('dg-neural-theme');if(['light','dark'].includes(saved))t=saved}catch{}document.documentElement.dataset.theme=t})();</script>
-  <link rel="stylesheet" href="styles.css?v=neural-1">
-  <script defer src="script.js?v=neural-1"></script>
+  <link rel="stylesheet" href="styles.css?v=neural-2">
+  <script defer src="script.js?v=neural-2"></script>
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -63,9 +63,9 @@
    <div class="visual"><img src="assets/brain-1396.webp" srcset="assets/brain-780.webp 780w, assets/brain-1396.webp 1396w" sizes="(max-width:740px) min(93vw,510px), min(56vw,780px)" width="1396" height="1127" alt="A human profile made of blue and violet particles, with a luminous microchip at the center of a brain of fine circuits." fetchpriority="high"><canvas id="traces" aria-hidden="true"></canvas><button type="button" class="processor" title="Send a pulse" aria-label="Send a pulse through the brain circuits" disabled></button></div>
    </div>
  </section>
-<section class="shell block" id="projects"><div id="work"></div><div id="more-projects"></div><div id="academic"></div>
+<section class="shell block" id="projects"><div id="more-projects"></div><div id="academic"></div>
 <div class="headline"><h2>Selected projects</h2><div class="filters" aria-label="Filter projects" role="group" hidden><button aria-pressed="true">All</button><button aria-pressed="false">Public data</button><button aria-pressed="false">Synthetic</button></div></div>
-<details class="study" id="rx" open>
+<details class="study" id="rx" data-source="public" open>
  <summary>
   <span class="stitle">Prescription spending</span>
   <span class="datatype">Public CMS data</span>
@@ -94,7 +94,7 @@
   </figure>
  </div>
 </details>
-<details class="study" id="hospital">
+<details class="study" id="hospital" data-source="public">
 <summary><span class="stitle">Hospital readmissions</span><span class="datatype">Public CMS data</span><span class="metric">72 / 82<small>Heart failure ratios available</small></span><i class="plus" aria-hidden="true"></i></summary>
 <div class="study-inner"><section><h3>Which hospitals can we actually compare?</h3><p>Of 82 Indiana hospitals, 72 had a published readmission ratio for heart failure. Only 24 had one for coronary bypass surgery. Treating a missing ratio as zero would distort the comparison.</p><p>I’d compare hospitals within each condition and review discharge volumes before flagging a facility. These CMS figures cover July 2021 to June 2024, with no minimum volume filter.</p><div class="acts"><a href="projects/readmissions/">Open dashboard</a><a href="https://github.com/devaharshagubbala07-hub/devaharshagubbala07-hub.github.io/tree/main/projects/readmissions">View code</a></div></section><figure class="plot"><figcaption>Hospitals with a ratio, out of 82</figcaption>
   <div class="bar"><span>HF</span><span class="track"><i style="width:87.805%"></i></span><b>72</b></div>
@@ -118,6 +118,30 @@
 </details></section><figure class="plot"><figcaption>Monthly cost per member ($)</figcaption>
   <div class="bar"><span>2024</span><span class="track"><i style="width:85.607%"></i></span><b>817.69</b></div>
   <div class="bar"><span>2025</span><span class="track"><i style="width:100.000%"></i></span><b>955.17</b></div></figure></div></details>
+<details class="study" id="retention" data-source="public">
+<summary><span class="stitle">E-commerce retention &amp; revenue</span><span class="datatype">Public retail data</span><span class="metric">45.1%<small>Bought again within 90 days</small></span><i class="plus" aria-hidden="true"></i></summary>
+<div class="study-inner"><section><h3>When is it worth reminding a shopper to come back?</h3>
+<p>Of 3,314 shoppers first seen from December 2010 through August 2011, 615 returned within 30 days. Another 879 returned by day 90. Calling everyone inactive at day 30 would miss those later purchases.</p>
+<p>I’d test a reminder against a holdout group before crediting the campaign for repeat sales. Explore the first baskets and monthly revenue split for this UK retailer.</p>
+<div class="acts"><a href="projects/retention/">Open dashboard</a><a href="https://github.com/devaharshagubbala07-hub/devaharshagubbala07-hub.github.io/tree/main/projects/retention">View code</a></div></section>
+<figure class="plot"><figcaption>Share who purchased again, by day</figcaption>
+<div class="bar"><span>30 days</span><span class="track"><i style="width:18.6%"></i></span><b>18.6%</b></div>
+<div class="bar"><span>60 days</span><span class="track"><i style="width:34.6%"></i></span><b>34.6%</b></div>
+<div class="bar"><span>90 days</span><span class="track"><i style="width:45.1%"></i></span><b>45.1%</b></div>
+</figure></div></details>
+<details class="study" id="flights" data-source="public">
+<summary><span class="stitle">Airline delays &amp; operations</span><span class="datatype">Public BTS data</span><span class="metric">33.2%<small>Late arrivals · IND after 6 pm</small></span><i class="plus" aria-hidden="true"></i></summary>
+<div class="study-inner"><section><h3>Does an early flight from Indianapolis have an edge?</h3>
+<p>In 2025, 10.8% of measured arrivals were at least 15 minutes late for flights scheduled out of Indianapolis before 9 am. From 6 pm onward, the rate was 33.2%.</p>
+<p>I’d review evening connection times and compare similar routes before proposing a schedule change. The dashboard separates cancellations from late arrivals across six Midwest airports.</p>
+<div class="acts"><a href="projects/flights/">Open dashboard</a><a href="https://github.com/devaharshagubbala07-hub/devaharshagubbala07-hub.github.io/tree/main/projects/flights">View code</a></div></section>
+<figure class="plot"><figcaption>Late arrivals by scheduled departure · IND</figcaption>
+<div class="bar"><span>Before 9</span><span class="track"><i style="width:10.8%"></i></span><b>10.8%</b></div>
+<div class="bar"><span>9–noon</span><span class="track"><i style="width:12.7%"></i></span><b>12.7%</b></div>
+<div class="bar"><span>Noon–3</span><span class="track"><i style="width:21.9%"></i></span><b>21.9%</b></div>
+<div class="bar"><span>3–6 pm</span><span class="track"><i style="width:27.9%"></i></span><b>27.9%</b></div>
+<div class="bar"><span>6 pm+</span><span class="track"><i style="width:33.2%"></i></span><b>33.2%</b></div>
+</figure></div></details>
 <details class="study" id="fhir">
 <summary><span class="stitle">FHIR data quality</span><span class="datatype">Synthetic data</span><span class="metric">6 / 8<small>Patients with final observations</small></span><i class="plus" aria-hidden="true"></i></summary>
 <div class="study-inner"><section><h3>Do ten observations mean ten patients?</h3><p>Ten final observations belonged to six of the eight patients in the loaded data. Counting rows would overstate how many people had results.</p><p>In this separate demo based on a graduate team project, I counted distinct patients in SQL. I’d review the 10 entries set aside for data quality issues before reporting coverage.</p><div class="acts"><a href="projects/fhir-quality/">Read case study</a><a href="https://github.com/devaharshagubbala07-hub/devaharshagubbala07-hub.github.io/tree/main/projects/fhir-quality">View code</a></div></section><figure class="plot"><figcaption>FHIR entries</figcaption>
@@ -130,7 +154,7 @@
   <div class="bar"><span>Accepted</span><span class="track"><i style="width:100.000%"></i></span><b>2,637</b></div>
   <div class="bar"><span>Reworked</span><span class="track"><i style="width:24.156%"></i></span><b>637</b></div>
   <div class="bar"><span>Manual</span><span class="track"><i style="width:8.950%"></i></span><b>236</b></div></figure></div></details><p class="note">I used public or simulated data and AI assistance for these portfolio projects. No client records are included.</p></section>
-<section class="block shell" id="experience"><h2>Experience</h2><article class="job">
+<section class="block shell" id="experience"><h2 id="work">Experience</h2><article class="job">
       <div class="dates"><span class="signal"></span>Jan 2026 – Present</div>
       <div>
         <h3>Reporting Analyst <span>at Merative</span></h3>
@@ -169,10 +193,11 @@
 
   </section>
 <section class="block shell bio" id="about"><div class="profile"><h2>About me</h2><p>I started in telehealth, looking at missed appointments and wait times. I earned my master’s in Health Informatics at IUPUI in 2025. Now I work with claims across entire health plans.</p><p>When a report changes, I check who was counted, what time period it covers and whether the definition has changed.</p><dl id="skills"><dt>At Merative</dt><dd>Health Insights, Insights Edge, Cognos, Kyvos, Excel, PowerPoint</dd><dt>Research &amp; projects</dt><dd>SQL, Python, R, Power BI, Tableau, FHIR</dd></dl></div>
-<figure class="cosmos" aria-label="Explore five projects by selecting a point on the sphere">
+<figure class="cosmos" aria-label="Explore seven projects by selecting a point on the sphere">
     <div class="space">
       <canvas aria-hidden="true" id="sky"></canvas>
       <a class="planet p0" href="#rx" aria-label="Explore Prescription spending"><i></i><span>Rx spending</span></a><a class="planet p1" href="#hospital" aria-label="Explore Hospital readmissions"><i></i><span>Readmissions</span></a><a class="planet p2" href="#demo" aria-label="Explore Claims cost explorer"><i></i><span>Claims</span></a><a class="planet p3" href="#fhir" aria-label="Explore FHIR data quality"><i></i><span>FHIR</span></a><a class="planet p4" href="#costs" aria-label="Explore AI workflow costs"><i></i><span>AI costs</span></a>
+      <a class="planet p5" href="#retention" aria-label="Explore retail customer retention"><i></i><span>Retail</span></a><a class="planet p6" href="#flights" aria-label="Explore airline delays"><i></i><span>Flights</span></a>
     </div>
     <figcaption><span>Select a point to explore a project</span>
     <button id="pause" aria-label="Pause animation" title="Pause animation" hidden><svg class="arr" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h3v12H5zM12 4h3v12h-3z"/></svg></button></figcaption>

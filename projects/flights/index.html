@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midwest flight reliability | Devaharsha Gubbala</title>
+<link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../study.css"><link rel="stylesheet" href="style.css">
+<script defer src="../study.js"></script><script defer src="dashboard.js"></script>
+</head><body>
+<header><a href="../../#flights">← Devaharsha Gubbala</a><a href="https://github.com/devaharshagubbala07-hub/devaharshagubbala07-hub.github.io/tree/main/projects/flights">SQL &amp; methods ↗</a></header>
+<main>
+<div class="hero">
+<div><small>Flight operations &nbsp; / &nbsp; Six Midwest airports &nbsp; / &nbsp; 2025</small>
+<h1>Departure <span>window</span></h1>
+<p>How often do flights arrive late, and when are cancellations most common?</p></div>
+<svg width="240" viewBox="0 0 260 130" fill="none" aria-hidden="true">
+<g stroke="#255063"><circle cx="148" cy="66" r="62"/><circle cx="148" cy="66" r="40"/><circle cx="148" cy="66" r="18"/><path d="M70 66h157M148 0v130M98 16l100 100M98 116l100-100"/></g>
+<path d="M12 111Q68 8 158 54T253 13" stroke="#75e1db" stroke-width="2" stroke-dasharray="4 6"/>
+<circle cx="12" cy="111" r="5" fill="#75e1db"/><circle cx="253" cy="13" r="5" fill="#75e1db"/>
+<path d="M0 -30Q4 -29 4 -20L5 -7L27 6V11L5 4L3 21L10 26V30L0 27L-10 30V26L-3 21L-5 4L-27 11V6L-5 -7L-4 -20Q-4 -29 0 -30" transform="translate(148 50) rotate(112)" fill="#ffbf58"/>
+</svg></div>
+<p id="loading" role="status">Loading flight records…</p>
+<div id="study" hidden>
+<div class="row filters">
+<label>Origin <select id="origin"></select></label>
+<div class="group" role="group" aria-label="Comparison metric" id="metric">
+<button data-kind="late">Arrival delays</button><button data-kind="canceled">Cancellations</button></div>
+<button id="export">Flight counts ↓ CSV</button>
+</div>
+<div id="stats" aria-live="polite"></div>
+<div class="grid">
+<section><small>01 / Scheduled departure</small><h2 id="timeTitle"></h2>
+<div id="bands"></div><p class="note">Local departure time · Shares are shown on a common scale within each chart.</p></section>
+<section><small>02 / Origin comparison</small><h2>Across the Midwest</h2>
+<div id="airports"></div><p class="note">Select an airport to update the other panels. Sorted by lowest rate first.</p></section></div>
+<aside><small>Operations brief</small><p id="brief"></p></aside>
+<section><div class="row"><div><small>03 / Reporting carrier</small><h2 id="airTitle">Carrier comparison</h2></div>
+<label>Minimum sample <select id="min"><option value="1000">1,000 flights</option><option value="500">500 flights</option><option value="100">100 flights</option><option value="1">All volumes</option></select></label></div>
+<div id="carriers"></div><p class="note" id="carrierNote"></p></section>
+</div>
+<details><summary>Source, definitions &amp; limitations</summary>
+<p>Source: <a href="https://www.transtats.bts.gov/TableInfo.asp?gnoyr_VQ=FGJ">U.S. Bureau of Transportation Statistics, Reporting Carrier On-Time Performance</a>. January–December 2025 domestic flight legs departing from six selected airports. The reporting carrier can differ from the ticketing brand.</p>
+<p>Late = arrival at least 15 minutes after schedule. Denominator: non-canceled, non-diverted flights with measured arrival status. Cancellation rate uses every scheduled departure. Diversions and other unmeasured arrivals are excluded from the late-arrival denominator. Time bands use scheduled local departure, not actual takeoff.</p>
+<p>Differences reflect the mix of routes, weather, schedules and carriers. A lower observed rate does not prove that moving a flight to a different time would prevent a disruption. Counts in the export cover all carriers at the selected origin, including small samples.</p>
+</details>
+</main><footer><a href="../../#projects">← All projects</a><span>Independent analysis · Devaharsha Gubbala</span></footer>
+</body></html>

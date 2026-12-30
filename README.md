@@ -14,6 +14,15 @@ Reporting Analyst at Merative, **January 2026–Present**. The professional case
 
 These independent portfolio projects were developed with AI assistance in September 2026. They are separate from employer work and graduate coursework. Their source manifests, methods, code and limitations are available in the linked repositories.
 
+## Retail and operations
+
+| Dashboard | Public data | Python, SQL and reproducible analysis |
+| --- | --- | --- |
+| [Customer retention & revenue](https://devaharshagubbala07-hub.github.io/projects/retention/) | UCI Online Retail, 2010–11 | [First-purchase cohorts, repeat windows and revenue mix](projects/retention/) |
+| [Airline delays & operations](https://devaharshagubbala07-hub.github.io/projects/flights/) | U.S. BTS, 2025 | [Scheduled departure bands, cancellations and late arrivals](projects/flights/) |
+
+Both are independent, AI-assisted projects. The pages share `projects/study.css` and `projects/study.js`. Each project has its own README, rebuild script, SQL, aggregate data, dashboard and CSV exports.
+
 ## Supporting and archived work
 
 - [FHIR ETL & data quality](projects/fhir-quality/): original graduate team context plus a separate AI-assisted demo. Individual academic task ownership is not documented; the original team is credited.
