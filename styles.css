@@ -183,7 +183,7 @@ footer h2{font-size:clamp(54px,7vw,96px);margin-bottom:18px}
  .mail{width:100%}
  .end{letter-spacing:0;font-size:10px}
 }
-@media(max-width:540px){.top nav a:last-child{display:none}.top{gap:14px}.top nav{gap:14px}.brand{font-size:0;gap:0}.touch{padding:7px 9px;font-size:13px}}
+@media(max-width:540px){.top nav a[href="#about"]{display:none}.top{gap:14px}.top nav{gap:14px}.brand{font-size:0;gap:0}.touch{padding:7px 9px;font-size:13px}}
 @media(max-width:380px){.top nav{font-size:12px}.heroacts{gap:15px}.heroacts .button{padding:12px;font-size:13px}.planet{font-size:8.5px}.p1{left:67%}.p2{left:23%}.top{gap:9px}.top nav{gap:10px}}
 
 :root{--bg:#02050c;--line:#1e2a39;--hot:#ffa679;--pop:#74f2db;--text:#b2c1d3;--ink:#f4f5f7}
@@ -239,7 +239,7 @@ body{background:none}
 }
 @media(max-width:615px){
  .top nav{margin-left:auto;position:static;transform:none}
- .brand{font-size:0;gap:0}.top nav a:last-child{display:none}
+ .brand{font-size:0;gap:0}.top nav a[href="#about"]{display:none}
  #motion{width:33px;height:33px}.touch{font-size:13px;padding:6px 12px}
  .top{gap:15px}.kicker svg{width:34px}
  h1{font-size:15.3vw;line-height:.95}h1 span{display:inline-block}
@@ -278,7 +278,7 @@ body{background:none}
 @media(max-width:450px){.top{gap:9px}.top nav{gap:10px}.utilities{gap:4px}}
 @media(max-width:380px){
  .planet{gap:5px}.p2{left:23%}.p1{left:66%}.planet span{font-size:9px}
- .top nav a:nth-child(2){display:none}.top{gap:10px}
+ .top nav a[href="#experience"]{display:none}.top{gap:10px}
 }
 
 
