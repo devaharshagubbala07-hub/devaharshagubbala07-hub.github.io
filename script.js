@@ -128,25 +128,54 @@
   },{once:true});
  }
 
- // The photo and DG open a journal in daylight and the orbit at night.
+ // The photo and DG open a journal in daylight and the Circuit menu at night.
  const profile=document.getElementById('portrait-menu');
  if(profile.showModal){
   const face=profile.querySelector('.portrait-frame');
   const dismiss=profile.querySelector('.portrait-close');
+  // Render the static board only when needed. The four live routes use
+  // the same coordinate system as the chip artwork, including on phones.
+  const compact=matchMedia('(max-width:720px) and (orientation:portrait), (max-width:620px)');
+  const board=profile.querySelector('.chip-board');
+  const ports=[...profile.querySelectorAll('.chip-port')];
+  let drawnFor=null;
+  function fitCircuit(){
+   if(!profile.open || root.dataset.theme!=='dark' || drawnFor===compact.matches)return;
+   const small=compact.matches;
+   const w=small?400:1200, h=small?424:522;
+   const route=small?[[49,96],[49,106],[71,128],[99,128],[99,151]]:[[165,74],[223,74],[279,130],[327,130]];
+   const wirePath='M'+route.join(' L');
+   for(const port of ports){
+    const wire=port.querySelector('.chip-wire');
+    wire.setAttribute('viewBox','0 0 '+w/2+' '+h/2);
+    wire.querySelectorAll('path').forEach(p=>p.setAttribute('d',wirePath));
+    wire.querySelectorAll('circle').forEach((pin,i)=>{
+     const point=i?route.at(-1):route[0];
+     pin.setAttribute('cx',point[0]);
+     pin.setAttribute('cy',point[1]);
+     pin.setAttribute('r',small?3.1:4.7);
+    });
+   }
+   const palette=ports.map(port=>getComputedStyle(port).getPropertyValue('--wire').trim());
+   drawBoard(board,w,h,small,palette);
+   drawnFor=small;
+  }
+  compact.addEventListener('change',fitCircuit);
   document.querySelectorAll('[data-portrait]').forEach(trigger=>{
    trigger.addEventListener('click',()=>{
     const start=trigger.querySelector('.mini').getBoundingClientRect();
     profile.showModal();
     profile.scrollTop=0;
-    // The journal has its own page turn; the flying portrait is only for the orbit.
-    if(root.dataset.theme==='light'||reducedMotion.matches||root.classList.contains('pause-library')||!face.animate)return;
+    if(root.dataset.theme==='light')return;
+    fitCircuit();
+    if(reducedMotion.matches||root.classList.contains('pause-library')||!face.animate)return;
     const end=face.getBoundingClientRect();
     const dx=start.left+start.width/2-end.left-end.width/2;
     const dy=start.top+start.height/2-end.top-end.height/2;
     face.animate([
      {transform:'translate('+dx+'px,'+dy+'px) scale('+start.width/end.width+')'},
      {transform:'translate(0,0) scale(1)'}
-    ],{duration:480,easing:'cubic-bezier(.22,.77,.24,1)'});
+    ],{duration:510,easing:'cubic-bezier(.22,.77,.24,1)'});
    });
   });
   dismiss.onclick=()=>profile.close();
@@ -166,14 +195,100 @@
     section.focus({preventScroll:true});
    }
   });
-  document.querySelectorAll('.portrait-map a').forEach((link,index)=>{
-   const light=()=>profile.dataset.current=index;
-   const clear=()=>delete profile.dataset.current;
-   link.addEventListener('pointerenter',light);
-   link.addEventListener('pointerleave',clear);
-   link.addEventListener('focus',light);
-   link.addEventListener('blur',clear);
+  profile.addEventListener('close',()=>face.getAnimations?.().forEach(a=>a.cancel()));
+ }
+
+ // The pin grid and traces sit behind the links. Only the short foreground
+ // paths animate, so the background never needs a per-frame redraw.
+ function drawBoard(canvas,w,h,small,palette){
+  const pixels=small?2.6:1.7;
+  canvas.width=Math.round(w*1.2*pixels);
+  canvas.height=Math.round(h*1.30*pixels);
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  ctx.translate(canvas.width/2,canvas.height/2);
+  ctx.scale(pixels,pixels);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  let seed=410;
+  function random(min,max){
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+   return min+(max-min)*seed/4294967296;
+  }
+  function glow(x,y,r,color,alpha){
+   const paint=ctx.createRadialGradient(x,y,0,x,y,r);
+   paint.addColorStop(0,color);
+   paint.addColorStop(.25,color+'74');
+   paint.addColorStop(1,color+'00');
+   ctx.globalAlpha=alpha;ctx.fillStyle=paint;
+   ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function dot(x,y,r,color,alpha){
+   ctx.globalAlpha=alpha;ctx.fillStyle=color;
+   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  function spark(x,y,r,color,alpha=1){
+   glow(x,y,r*6,color,alpha*.64);
+   dot(x,y,r*1.65,color,alpha*.35);
+   dot(x,y,r,color,alpha);
+   dot(x,y,r*.5,'#fff',alpha);
+  }
+  function stroke(points,color,width,alpha){
+   ctx.beginPath();ctx.moveTo(...points[0]);
+   for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);
+   ctx.lineWidth=width;ctx.strokeStyle=color;ctx.globalAlpha=alpha;ctx.stroke();
+  }
+  ctx.globalCompositeOperation='lighter';
+  const unit=small ? .56 : 1;
+  const sample=()=>palette[Math.floor(random(0,palette.length))];
+  for(let i=0;i<(small?430:1250);i++){
+   const x=random(-.57,.57)*w,y=random(-.58,.58)*h;
+   dot(x,y,random(.18,1.12)*unit,sample(),random(.08,.49));
+   if(i%68===0)spark(x,y,1.28*unit,sample(),.62);
+  }
+  const gradient=ctx.createLinearGradient(-w*.32,0,w*.32,0);
+  palette.forEach((col,i)=>gradient.addColorStop(i/3,col));
+  glow(-144*unit,0,280*unit,palette[0],.16);
+  glow(138*unit,0,280*unit,palette[3],.15);
+  if(small)ctx.scale(.58,.58);
+  for(let x=-640;x<=640;x+=20){
+   for(let y=-300;y<=300;y+=20)dot(x,y,1.05,'#70dfec',.19);
+  }
+  // Mirror one quadrant's contacts; the trace lengths vary deterministically.
+  palette.forEach((color,i)=>{
+   ctx.save();ctx.scale(i<2?-1:1,i%2?1:-1);
+   for(let j=0;j<15;j++){
+    const y=9+j*8.4, bend=j<5?j*5:70+j*3, endX=308+random(26,79)+bend;
+    const lead=209+j*4;
+    const line=[[159,y],[lead,y]];
+    if(j<3){
+     const endY=y+71-j*4;
+     line.push([280,endY],[320,endY]);
+    }else{
+     line.push([lead+bend,y+bend],[endX,y+bend]);
+     if(j%4!==0)line.push([endX+67,y+bend+67],[596,y+bend+67]);
+    }
+    stroke(line,color,1.2,j===8 ? .88 : random(.15,.59));
+    if(j%3===0)stroke(line,color,4,.06);
+    dot(...line.at(-1),3,color,.64);
+    dot(...line.at(-1),1.9,'#061318',1);
+    if(j%5===1)spark(...line[2],2.3,color,.97);
+    stroke([[147,y],[159,y]],color,3.2,.87);
+    const up=162+random(20,120),fold=random(19,52);
+    stroke([[y,162],[y,up],[y+fold,up+fold],[y+fold,329]],color,1.28,random(.18,.65));
+    stroke([[y,147],[y,161]],color,3.2,.88);
+    if(j%3===1)spark(y,up,2.1,color);
+    if(j%3===0)spark(...line[0],1.8,color);
+   }
+   stroke([[0,181],[142,181],[181,142],[181,0]],color,1.7,.35);
+   stroke([[89,189],[147,189],[189,147],[189,109]],color,2.4,.78);
+   for(let j=0;j<5;j++)stroke([[151+j*5,188-j*5],[160+j*5,188-j*5]],color,1.6,.9);
+   spark(151,151,4,color);
+   ctx.restore();
   });
+  for(const r of [165,171]){
+   const p=.8*r;
+   stroke([[-p,-r],[p,-r],[r,-p],[r,p],[p,r],[-p,r],[-r,p],[-r,-p],[-p,-r]],gradient,r===165?2.4:.9,r===165 ? .95 : .61);
+  }
  }
 
  function phase(ms,from,to){return Math.min(1,Math.max(0,(ms-from)/(to-from)))}
