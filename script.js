@@ -130,6 +130,53 @@
   },{once:true});
  }
 
+ // The same portrait opens from the welcome screen or the current theme.
+ const profile=document.getElementById('portrait-menu');
+ if(profile.showModal){
+  const face=profile.querySelector('.portrait-frame');
+  const dismiss=profile.querySelector('.portrait-close');
+  document.querySelectorAll('[data-portrait]').forEach(trigger=>{
+   trigger.addEventListener('click',()=>{
+    const start=trigger.querySelector('.mini').getBoundingClientRect();
+    profile.showModal();
+    profile.scrollTop=0;
+    if(reducedMotion.matches||root.classList.contains('pause-library')||!face.animate)return;
+    const end=face.getBoundingClientRect();
+    const dx=start.left+start.width/2-end.left-end.width/2;
+    const dy=start.top+start.height/2-end.top-end.height/2;
+    face.animate([
+     {transform:'translate('+dx+'px,'+dy+'px) scale('+start.width/end.width+')'},
+     {transform:'translate(0,0) scale(1)'}
+    ],{duration:480,easing:'cubic-bezier(.22,.77,.24,1)'});
+   });
+  });
+  dismiss.onclick=()=>profile.close();
+  profile.addEventListener('click',event=>{
+   const link=event.target.closest('a');
+   if(!link){
+    if(!event.target.closest('button,.portrait-frame,.portrait-caption'))profile.close();
+    return;
+   }
+   if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+   profile.close();
+   if(welcome.open)finish(true);
+   // Keep keyboard focus at the destination after native fragment navigation.
+   const section=document.getElementById(link.hash.slice(1));
+   if(section){
+    section.tabIndex=-1;
+    section.focus({preventScroll:true});
+   }
+  });
+  document.querySelectorAll('.portrait-map a').forEach((link,index)=>{
+   const light=()=>profile.dataset.current=index;
+   const clear=()=>delete profile.dataset.current;
+   link.addEventListener('pointerenter',light);
+   link.addEventListener('pointerleave',clear);
+   link.addEventListener('focus',light);
+   link.addEventListener('blur',clear);
+  });
+ }
+
  function phase(ms,from,to){return Math.min(1,Math.max(0,(ms-from)/(to-from)))}
  function smooth(x){return x*x*(3-2*x)}
  function blend(a,b,t){return a+(b-a)*t}

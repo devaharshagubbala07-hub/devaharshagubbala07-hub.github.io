@@ -32,8 +32,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=signature-2">
-  <script defer src="script.js?v=signature-2"></script>
+  <link rel="stylesheet" href="styles.css?v=portrait-1">
+  <script defer src="script.js?v=portrait-1"></script>
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -64,7 +64,7 @@
 <dialog id="welcome" aria-labelledby="greeting" aria-describedby="invitation">
   <div class="entrance">
     <div class="entry-nav">
-      <div class="signature"><span class="mini" aria-hidden="true"><img alt="" src="assets/avatar-144.webp"></span>Devaharsha Gubbala</div>
+      <button class="signature" type="button" data-portrait aria-label="Open Devaharsha Gubbala’s profile menu" aria-haspopup="dialog" aria-controls="portrait-menu" title="Open profile menu"><span class="portrait-thumb" aria-hidden="true"><span class="mini"><img alt="" src="assets/devaharsha.webp"></span><svg class="mini-menu" viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="5" r="1.65"/><circle cx="11" cy="5" r="1.65"/><circle cx="5" cy="11" r="1.65"/><circle cx="11" cy="11" r="1.65"/></svg></span>Devaharsha Gubbala</button>
       <a href="?theme=dark" class="bypass" data-choice="dark">Skip to portfolio <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
     <div class="entry-intro">
@@ -90,6 +90,33 @@
     <div class="intro-visual" aria-hidden="true"></div>
     <button type="button" id="skip-intro">Skip intro <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M3 4.5v11L12.5 10zM14 4h2v12h-2z"/></svg></button>
   </div>
+</dialog>
+<dialog id="portrait-menu" aria-labelledby="profile-name">
+ <button type="button" class="portrait-close" aria-label="Close profile menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ <div class="portrait-inner">
+  <div class="portrait-map">
+   <div class="portrait-orbit" aria-hidden="true"></div>
+   <div class="portrait-frame"><img src="assets/devaharsha.webp" alt="Devaharsha Gubbala in a burgundy jacket" width="1122" height="1402"></div>
+   <nav aria-label="Portfolio sections">
+    <a class="orbit-link slot-0" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg>About me</a>
+    <a class="orbit-link slot-1" href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0m-10 1v3"/></svg>Experience</a>
+    <a class="orbit-link slot-2" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>Projects</a>
+    <a class="orbit-link slot-3" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>Contact</a>
+   </nav>
+   <svg class="portrait-lines wide" viewBox="0 0 1000 492" aria-hidden="true">
+    <path d="M335 151l-45-45h-69M335 341l-45 45h-69M665 151l45-45h69M665 341l45 45h69"/>
+    <circle cx="335" cy="151" r="5"/><circle cx="335" cy="341" r="5"/><circle cx="665" cy="151" r="5"/><circle cx="665" cy="341" r="5"/>
+   </svg>
+   <svg class="portrait-lines narrow" viewBox="0 0 360 410" aria-hidden="true">
+    <path d="M108 100 85 77V52M252 100l23-23V52M108 310l-23 23v25M252 310l23 23v25"/>
+    <circle cx="108" cy="100" r="3"/><circle cx="252" cy="100" r="3"/><circle cx="108" cy="310" r="3"/><circle cx="252" cy="310" r="3"/>
+   </svg>
+  </div>
+  <div class="portrait-caption">
+   <h2 id="profile-name">Devaharsha <em>Gubbala</em></h2>
+   <p>Healthcare Data Analyst</p>
+  </div>
+ </div>
 </dialog>
 <template id="first-chapter">
   <div class="folio">
@@ -120,7 +147,7 @@
     </div>
   </div>
 </template>
-<a class="skip" href="#main-content">Skip to content</a><header class="shell top"><a class="brand" href="#top" aria-label="Devaharsha Gubbala home"><span class="mini" aria-hidden="true"><img alt="" src="assets/avatar-144.webp"></span>DG</a>
+<a class="skip" href="#main-content">Skip to content</a><header class="shell top"><div class="brand"><button class="profile-key" type="button" data-portrait aria-label="Open Devaharsha Gubbala’s profile menu" aria-haspopup="dialog" aria-controls="portrait-menu" title="Open profile menu"><span class="portrait-thumb" aria-hidden="true"><span class="mini"><img alt="" src="assets/devaharsha.webp"></span><svg class="mini-menu" viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="5" r="1.65"/><circle cx="11" cy="5" r="1.65"/><circle cx="5" cy="11" r="1.65"/><circle cx="11" cy="11" r="1.65"/></svg></span></button><a href="#top" aria-label="Devaharsha Gubbala home">DG</a></div>
 <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav><div class="utilities"><button type="button" id="theme" aria-label="Switch to light mode" hidden>
  <svg viewBox="0 0 24 24" class="day" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
  <svg viewBox="0 0 24 24" class="night" aria-hidden="true"><path d="M20.9 14.7A9.6 9.6 0 0 1 9.3 3.1 9.3 9.3 0 1 0 20.9 14.7Z"/></svg>
