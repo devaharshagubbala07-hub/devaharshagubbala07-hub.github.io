@@ -22,17 +22,18 @@
       const root = document.documentElement;
       const params = new URLSearchParams(location.search);
       const direct = params.get('theme');
-      let saved;
-      try { saved = localStorage.getItem('dg-theme'); } catch {}
-      const valid = t => t === 'dark' || t === 'light';
-      if (valid(direct)) root.dataset.theme = direct;
-      else if (!location.hash && (params.get('welcome') === '1' || !valid(saved))) {
-        root.setAttribute('data-welcome','');
-      } else if (valid(saved)) root.dataset.theme = saved;
+      if (direct === 'dark' || direct === 'light') root.dataset.theme = direct;
+      else if (!location.hash) root.setAttribute('data-welcome','');
+      else {
+        // Only deep links inherit a previous choice. Main visits always start at the door.
+        try {
+          if (localStorage.getItem('dg-theme') === 'light') root.dataset.theme = 'light';
+        } catch {}
+      }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=signature-1">
-  <script defer src="script.js?v=signature-1"></script>
+  <link rel="stylesheet" href="styles.css?v=signature-2">
+  <script defer src="script.js?v=signature-2"></script>
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",

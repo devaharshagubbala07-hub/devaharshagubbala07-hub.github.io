@@ -18,10 +18,15 @@
    try {history.replaceState(history.state,'',url)} catch {}
   }
  }
- selector.addEventListener('click',()=>choose(root.dataset.theme==='light'?'dark':'light'));
+ selector.addEventListener('click',()=>{
+  const theme=root.dataset.theme==='light'?'dark':'light';
+  if(welcome.showModal)enter(theme,true);
+  else choose(theme);
+ });
  reflect();selector.hidden=false;
- if(!root.hasAttribute('data-welcome'))return;
  if(!welcome.showModal){root.removeAttribute('data-welcome');return}
+ const entrance=welcome.querySelector('.entrance');
+ entrance.hidden=!root.hasAttribute('data-welcome');
 
  // Use the real book bindings without duplicating any links in the preview.
  const replica=document.querySelector('.library .bookcase').cloneNode(true);
@@ -32,7 +37,7 @@
   spine.append(...link.childNodes);
   link.replaceWith(spine);
  });
- welcome.querySelector('.shelf-preview').append(replica);
+ if(!entrance.hidden)entrance.querySelector('.shelf-preview').append(replica);
  const canvas=document.getElementById('traces');
  const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
  const stage=welcome.querySelector('.intro-stage'),visual=stage.querySelector('.intro-visual');
@@ -42,15 +47,23 @@
   if(!welcome.open)return;
   cancelAnimationFrame(frameId);
   clearTimeout(deadline);
-  window.removeEventListener('hashchange',jumpAway);
   window.removeEventListener('pagehide',endIntro);
   document.removeEventListener('visibilitychange',endIntro);
   reducedMotion.removeEventListener?.('change',endIntro);
-  document.querySelector('.visual').append(canvas);
+  const fromEntrance=!entrance.hidden;
+  if(entrance.contains(canvas))document.querySelector('.visual').append(canvas);
   welcome.close();
   root.removeAttribute('data-welcome');
-  welcome.remove();
-  if(!deepLink){
+  // Reuse the dialog on toggles, but never reuse the last animation's canvas or leaves.
+  welcome.classList.remove('playing');
+  entrance.hidden=true;
+  stage.hidden=true;
+  visual.replaceChildren();
+  visual.style.removeProperty('opacity');
+  active=false;
+  if(deepLink)return;
+  if(!fromEntrance)selector.focus({preventScroll:true});
+  else{
    const title=document.getElementById('name');
    title.tabIndex=-1;
    title.focus({preventScroll:true});
@@ -60,9 +73,12 @@
  function endIntro(){finish()}
  function enter(theme,animate){
   if(active)return;
-  active=true;
   choose(theme);
-  if(!animate||reducedMotion.matches||document.hidden){finish();return}
+  if(!animate||reducedMotion.matches||root.classList.contains('pause-library')||document.hidden){
+   if(welcome.open)finish();
+   return;
+  }
+  active=true;
 
   // Keep both entrances interruptible, even if a frame stalls or the tab is hidden.
   const duration=1900;
@@ -72,12 +88,16 @@
   reducedMotion.addEventListener?.('change',endIntro);
   stage.hidden=false;
   welcome.classList.add('playing');
-  welcome.querySelector('.entrance').inert=true;
+  entrance.inert=true;
   welcome.removeAttribute('aria-labelledby');
   welcome.removeAttribute('aria-describedby');
   welcome.setAttribute('aria-label',theme==='dark'?'The Digital Mind':'The Project Library');
+  if(!welcome.open){
+   root.setAttribute('data-welcome','');
+   welcome.showModal();
+  }
   skip.focus({preventScroll:true});
-  document.querySelector('.visual').append(canvas);
+  if(entrance.contains(canvas))document.querySelector('.visual').append(canvas);
   try{
    const draw=theme==='dark'?neuralIntro():chapterIntro();
    const start=performance.now();
@@ -102,11 +122,13 @@
   if(active)finish();else enter('dark',false);
  });
  window.addEventListener('hashchange',jumpAway);
- welcome.showModal();
- // Let the circuit renderer attach to the original scene before borrowing its canvas.
- document.addEventListener('DOMContentLoaded',()=>{
-  if(welcome.open&&!active)welcome.querySelector('.mind-preview').append(canvas);
- },{once:true});
+ if(!entrance.hidden){
+  welcome.showModal();
+  // Let the circuit renderer attach to the original scene before borrowing its canvas.
+  document.addEventListener('DOMContentLoaded',()=>{
+   if(!entrance.hidden&&!active)entrance.querySelector('.mind-preview').append(canvas);
+  },{once:true});
+ }
 
  function phase(ms,from,to){return Math.min(1,Math.max(0,(ms-from)/(to-from)))}
  function smooth(x){return x*x*(3-2*x)}
