@@ -732,10 +732,13 @@
    reader.className='panel';
    const page=document.getElementById('library-index').content.cloneNode(true);
    const list=page.querySelector('.list');
-   shelf.forEach(({title,color,icon},i)=>{
+   shelf.forEach(({title,color,icon,study},i)=>{
      const b=document.createElement('button');
      b.type='button'; b.style.setProperty('--marker',color);
-     b.append(icon.cloneNode(true),title); b.onclick=()=>openBook(i);
+     b.append(icon.cloneNode(true),title);
+     const feature=study.querySelector('.featured-mark');
+     if(feature)b.append(feature.cloneNode(true));
+     b.onclick=()=>openBook(i);
      list.append(b);
    });
    show(page);
@@ -770,6 +773,7 @@
      study.querySelectorAll('.plot .bar').forEach(bar=>figure.append(bar.cloneNode(true)));
    }
    pick('.details .eyeh').textContent=study.querySelector('.datatype').textContent;
+   pick('.insights').prepend(study.querySelector('.project-meta').cloneNode(true));
    findings.forEach(node=>pick('.insights').append(node.cloneNode(true)));
    study.querySelectorAll('.acts a').forEach((a,n)=>{
      const link=a.cloneNode(true);

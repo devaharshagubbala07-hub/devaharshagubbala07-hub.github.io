@@ -878,3 +878,32 @@ body:has(#reader[open]){overflow:hidden}
  .portrait-caption p{font-size:12px;margin-top:4px}
  #portrait-menu .portrait-close{top:8px;right:9px;width:39px;height:39px}
 }
+
+/* A project’s tools and featured status stay visible with the summary closed. */
+.project-caption{display:block;min-width:0}
+.project-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:10px;letter-spacing:normal}
+.project-meta .tech-list{display:inline-flex;align-items:center;gap:0 8px;flex-wrap:wrap}
+.project-meta .tech{font:400 .8rem/1.35 Code,monospace;color:var(--text);white-space:nowrap}
+.project-meta .tech+.tech:before{content:"";display:inline-block;width:3px;height:3px;vertical-align:middle;border-radius:50%;background:currentColor;opacity:.7;margin:0 8px 2px 0}
+.featured-mark{display:inline-flex;align-items:center;flex:none;gap:6px;color:var(--pop);font:700 .76rem/1.35 DM,Arial,sans-serif;letter-spacing:.015em;padding:3px 8px;border-radius:5px;background:#90e8ff12;margin-right:3px}
+[data-theme=light] .featured-mark{background:#8b471f10;color:var(--pop)}
+#reader .featured-mark svg{width:10px;height:13px;color:inherit}
+#reader .list .featured-mark{margin-left:auto}
+#reader .details .project-meta{margin:0 0 18px}
+#reader .details .eyeh{margin-bottom:10px}
+.reach .network-link{display:inline-flex;align-items:center;gap:8px;color:var(--pop);border:1px solid var(--line);border-radius:8px;padding:10px 15px;line-height:1.35}
+.reach .network-link:hover,.reach .network-link:focus-visible{background:var(--pop);border-color:var(--pop);color:var(--bg)}
+.reach .network-link span{font:normal 1.05em/1 DM,Arial,sans-serif}
+@media(max-width:740px){
+ .project-meta{margin-top:8px;gap:5px 7px}
+ .project-meta .tech-list{column-gap:6px}
+ .project-meta .tech{font-size:.75rem}
+ .project-meta .tech+.tech:before{margin-right:7px}
+ .featured-mark{padding:3px 6px;margin-right:1px;gap:4px}
+ .reach .mail{flex-basis:100%}
+ #reader .list button{gap:.7em;padding:10px 0}
+}
+@media(max-width:430px){
+ #reader .list .featured-mark{font-size:.7rem}
+ .reach{column-gap:18px}
+}
