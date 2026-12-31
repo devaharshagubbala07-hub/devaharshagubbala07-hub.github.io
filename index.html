@@ -33,8 +33,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=thinking-1">
-  <script defer src="script.js?v=thinking-1"></script>
+  <link rel="stylesheet" href="styles.css?v=authors-desk-1">
+  <script defer src="script.js?v=authors-desk-1"></script>
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -92,8 +92,57 @@
     <button type="button" id="skip-intro">Skip intro <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M3 4.5v11L12.5 10zM14 4h2v12h-2z"/></svg></button>
   </div>
 </dialog>
-<dialog id="portrait-menu" aria-labelledby="profile-name">
+<svg class="desk-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol viewBox="0 0 32 32" id="desk-about"><circle cx="16" cy="10" r="6"/><path d="M5 28v-2a11 8 0 0 1 22 0v2z"/></symbol>
+ <symbol viewBox="0 0 32 32" id="desk-experience"><rect x="3" y="9" width="26" height="18" rx="3"/><path d="M11 9V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v4M3 14q13 9 26 0M15 17h2v4h-2z"/></symbol>
+ <symbol viewBox="0 0 32 32" id="desk-projects"><path d="M4 26V5h6v21zm8 0V5h6v21zm13 0-6-19 5-1.5 6 19zM4 9h6m2 0h6m3 2 4-1M4 22h6m2 0h6m6-1 5-1.5"/></symbol>
+ <symbol viewBox="0 0 32 32" id="desk-contact"><rect x="2.5" y="6.5" width="27" height="19" rx="2"/><path d="m3 8 13 10L29 8M3 24l9-9m17 9-9-9"/></symbol>
+ <symbol viewBox="0 0 32 32" id="desk-star"><path fill="currentColor" stroke="none" d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0"/></symbol>
+ <defs>
+  <g id="desk-leaf"><path d="M0 0Q-18 -20 1 -44Q15 -14 0 0Z" fill="currentColor" opacity=".87"/><path d="M0 -1Q-3 -22 1 -40M-1 -8l-6 -10m6 5 6 -10m-7 3 -5 -7m6 1 5-7" stroke="#ffebc7" stroke-width=".8"/></g>
+  <g id="desk-sprig"><path d="M-6 189C70 90 22 18 10 8" stroke="currentColor" stroke-width="2.3"/>
+    <g transform="translate(13 12) rotate(-42)"><use href="#desk-leaf"/></g>
+    <g transform="translate(19.84 24.2) rotate(47)"><use href="#desk-leaf"/></g>
+    <g transform="translate(26.32 36.4) rotate(-42)"><use href="#desk-leaf"/></g>
+    <g transform="translate(32.1 48.6) rotate(47)"><use href="#desk-leaf"/></g>
+    <g transform="translate(36.87 60.8) rotate(-42)"><use href="#desk-leaf"/></g>
+    <g transform="translate(40.38 73) rotate(47)"><use href="#desk-leaf"/></g>
+    <g transform="translate(42.46 85.2) rotate(-42)"><use href="#desk-leaf"/></g>
+    <g transform="translate(42.98 97.4) rotate(47)"><use href="#desk-leaf"/></g>
+    <g transform="translate(41.92 109.6) rotate(-42)"><use href="#desk-leaf"/></g>
+    <g transform="translate(39.34 121.8) rotate(47)"><use href="#desk-leaf"/></g>
+    <g transform="translate(35.37 134) rotate(-42)"><use href="#desk-leaf"/></g>
+    <g transform="translate(30.23 146.2) rotate(47)"><use href="#desk-leaf"/></g>
+  </g>
+ </defs>
+</svg>
+<dialog id="portrait-menu" aria-label="Devaharsha Gubbala’s profile menu">
  <button type="button" class="portrait-close" aria-label="Close profile menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ <div id="authors-desk">
+  <div class="desk-art">
+   <div class="stationery" aria-hidden="true"></div>
+   <div class="sprigs"><svg class="sprig" viewBox="-33 -39 130 235" aria-hidden="true"><use href="#desk-sprig"/></svg><svg class="sprig" viewBox="-33 -39 130 235" aria-hidden="true"><use href="#desk-sprig"/></svg></div>
+   <div class="journal">
+    <div class="board"></div><div class="ribbon"></div>
+    <div class="paper left texture">
+     <div class="book-photo"><img alt="Devaharsha Gubbala in a burgundy jacket" width="1122" height="1402" src="assets/devaharsha.webp"><i></i><i></i><i></i><i></i></div>
+     <div class="fullname">Devaharsha <em>Gubbala</em></div><div class="desk-role">Healthcare Data Analyst</div><div aria-hidden="true" class="divider"><svg aria-hidden="true"><use href="#desk-star"/></svg></div>
+    </div>
+    <div class="paper right texture">
+     <div class="contents"><em>Contents</em><div aria-hidden="true" class="divider"><svg aria-hidden="true"><use href="#desk-star"/></svg></div></div>
+     <nav aria-label="Portfolio sections">
+      <a class="target" style="--i:0" href="#about"><svg aria-hidden="true"><use href="#desk-about"/></svg><span>About me</span><i></i><svg aria-hidden="true"><use href="#desk-star"/></svg></a>
+      <a class="target" style="--i:1" href="#experience"><svg aria-hidden="true"><use href="#desk-experience"/></svg><span>Experience</span><i></i><svg aria-hidden="true"><use href="#desk-star"/></svg></a>
+      <a class="target" style="--i:2" href="#projects"><svg aria-hidden="true"><use href="#desk-projects"/></svg><span>Projects</span><i></i><svg aria-hidden="true"><use href="#desk-star"/></svg></a>
+      <a class="target" style="--i:3" href="#contact"><svg aria-hidden="true"><use href="#desk-contact"/></svg><span>Contact</span><i></i><svg aria-hidden="true"><use href="#desk-star"/></svg></a>
+     </nav>
+     <div class="imprint" aria-hidden="true">DG</div>
+    </div>
+    <div class="cover" aria-hidden="true"><div><svg class="compass" aria-hidden="true" viewBox="-65 -65 130 130"><path transform="rotate(0)" d="M0 -58L5 -9 0 -2 -5 -9Z"/><path transform="rotate(11.25)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(22.5)" d="M0 -47L5 -9 0 -2 -5 -9Z"/><path transform="rotate(33.75)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(45)" d="M0 -58L5 -9 0 -2 -5 -9Z"/><path transform="rotate(56.25)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(67.5)" d="M0 -47L5 -9 0 -2 -5 -9Z"/><path transform="rotate(78.75)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(90)" d="M0 -58L5 -9 0 -2 -5 -9Z"/><path transform="rotate(101.25)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(112.5)" d="M0 -47L5 -9 0 -2 -5 -9Z"/><path transform="rotate(123.75)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(135)" d="M0 -58L5 -9 0 -2 -5 -9Z"/><path transform="rotate(146.25)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(157.5)" d="M0 -47L5 -9 0 -2 -5 -9Z"/><path transform="rotate(168.75)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(180)" d="M0 -58L5 -9 0 -2 -5 -9Z"/><path transform="rotate(191.25)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(202.5)" d="M0 -47L5 -9 0 -2 -5 -9Z"/><path transform="rotate(213.75)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(225)" d="M0 -58L5 -9 0 -2 -5 -9Z"/><path transform="rotate(236.25)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(247.5)" d="M0 -47L5 -9 0 -2 -5 -9Z"/><path transform="rotate(258.75)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(270)" d="M0 -58L5 -9 0 -2 -5 -9Z"/><path transform="rotate(281.25)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(292.5)" d="M0 -47L5 -9 0 -2 -5 -9Z"/><path transform="rotate(303.75)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(315)" d="M0 -58L5 -9 0 -2 -5 -9Z"/><path transform="rotate(326.25)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><path transform="rotate(337.5)" d="M0 -47L5 -9 0 -2 -5 -9Z"/><path transform="rotate(348.75)" d="M0 -38L5 -9 0 -2 -5 -9Z"/><circle r="31"/><circle r="28"/><circle r="8"/></svg>DG</div></div>
+   </div>
+   <div class="pen" aria-hidden="true"><i></i><b></b><span></span></div>
+  </div>
+ </div>
  <div class="portrait-inner">
   <div class="portrait-map">
    <div class="portrait-orbit" aria-hidden="true"></div>
@@ -119,7 +168,7 @@
   </div>
  </div>
 </dialog>
-<a class="skip" href="#main-content">Skip to content</a><header class="shell top"><div class="brand"><button class="profile-key" type="button" data-portrait aria-label="Open Devaharsha Gubbala’s profile menu" aria-haspopup="dialog" aria-controls="portrait-menu" title="Open profile menu"><span class="portrait-thumb" aria-hidden="true"><span class="mini"><img alt="" src="assets/devaharsha.webp"></span><svg class="mini-menu" viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="5" r="1.65"/><circle cx="11" cy="5" r="1.65"/><circle cx="5" cy="11" r="1.65"/><circle cx="11" cy="11" r="1.65"/></svg></span></button><a href="#top" aria-label="Devaharsha Gubbala home">DG</a></div>
+<a class="skip" href="#main-content">Skip to content</a><header class="shell top"><div class="brand"><button class="profile-key" type="button" data-portrait aria-label="DG – Open Devaharsha Gubbala’s profile menu" aria-haspopup="dialog" aria-controls="portrait-menu" title="Open profile menu"><span class="portrait-thumb" aria-hidden="true"><span class="mini"><img alt="" src="assets/devaharsha.webp"></span><svg class="mini-menu" viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="5" r="1.65"/><circle cx="11" cy="5" r="1.65"/><circle cx="5" cy="11" r="1.65"/><circle cx="11" cy="11" r="1.65"/></svg></span><span class="monogram" aria-hidden="true">DG</span></button></div>
 <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a></nav><div class="utilities"><button type="button" id="theme" aria-label="Switch to light mode" hidden>
  <svg viewBox="0 0 24 24" class="day" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
  <svg viewBox="0 0 24 24" class="night" aria-hidden="true"><path d="M20.9 14.7A9.6 9.6 0 0 1 9.3 3.1 9.3 9.3 0 1 0 20.9 14.7Z"/></svg>

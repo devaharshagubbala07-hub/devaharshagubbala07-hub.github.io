@@ -128,7 +128,7 @@
   },{once:true});
  }
 
- // The same portrait opens from the welcome screen or the current theme.
+ // The photo and DG open a journal in daylight and the orbit at night.
  const profile=document.getElementById('portrait-menu');
  if(profile.showModal){
   const face=profile.querySelector('.portrait-frame');
@@ -138,7 +138,8 @@
     const start=trigger.querySelector('.mini').getBoundingClientRect();
     profile.showModal();
     profile.scrollTop=0;
-    if(reducedMotion.matches||root.classList.contains('pause-library')||!face.animate)return;
+    // The journal has its own page turn; the flying portrait is only for the orbit.
+    if(root.dataset.theme==='light'||reducedMotion.matches||root.classList.contains('pause-library')||!face.animate)return;
     const end=face.getBoundingClientRect();
     const dx=start.left+start.width/2-end.left-end.width/2;
     const dy=start.top+start.height/2-end.top-end.height/2;
@@ -152,7 +153,7 @@
   profile.addEventListener('click',event=>{
    const link=event.target.closest('a');
    if(!link){
-    if(!event.target.closest('button,.portrait-frame,.portrait-caption'))profile.close();
+    if(!event.target.closest('button,.portrait-frame,.portrait-caption,#authors-desk .journal'))profile.close();
     return;
    }
    if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
