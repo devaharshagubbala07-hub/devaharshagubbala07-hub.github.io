@@ -932,14 +932,14 @@
  document.addEventListener('palettechange',()=>{day=root.dataset.theme==='light';burst=-10;draw();update()});
  draw();update();
 })();
-// Project Library. Capture the same project content before visitors change
+// Project Library and Project Orbit share a reader. Capture the same project content before visitors change
 // the CMS cohort selector. Links retain their normal anchors without dialog support.
 (()=>{
  const reader=document.querySelector('#reader');
  if(!reader?.showModal)return;
  const frame=reader.querySelector('.frame'), content=frame.querySelector('.contents');
  const hint=document.querySelector('.library figcaption span'), defaultHint=hint.textContent;
- const indexButton=document.getElementById('book-index');
+ const isOrbit=()=>document.documentElement.dataset.theme==='dark';
  const notes={
   "rx": "Gross spending on selected GLP-1/GIP drugs, 2023–24",
   "hospital": "Indiana hospitals with a heart failure readmission ratio",
@@ -976,6 +976,10 @@
    current=-1;
    reader.className='panel';
    const page=document.getElementById('library-index').content.cloneNode(true);
+   if(isOrbit()){
+     const label=page.querySelector('.eyeh');
+     label.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="7.8"/><ellipse cx="12" cy="12" rx="12" ry="3.3" transform="rotate(-32 12 12)"/></svg> Project Orbit';
+   }
    const list=page.querySelector('.list');
    shelf.forEach(({title,color,icon,study},i)=>{
      const b=document.createElement('button');
@@ -993,7 +997,12 @@
    const {study,id,icon,color,title,stat,findings}=shelf[i];
    const page=document.getElementById('spread').content.cloneNode(true);
    const pick=selector=>page.querySelector(selector);
-   reader.className='project book';
+   const orbit=isOrbit();
+   reader.className=orbit?'project orbit':'project book';
+   if(orbit){
+     pick('.feature .eyeh').textContent='Project Orbit';
+     pick('[data-shift="1"]').textContent='Next';
+   }
    reader.style.setProperty('--cover',color);
    pick('.feature .eyeh').prepend(icon.cloneNode(true));
    pick('h2').textContent=title;
@@ -1027,11 +1036,13 @@
      else link.prepend(document.querySelector('.heroacts .gh').cloneNode(true));
      pick('.actions').append(link);
    });
-   show(page,dir===0?'opening':dir===1?'turn':'turn reverse');
+   show(page,orbit?null:dir===0?'opening':dir===1?'turn':'turn reverse');
  }
  function move(dir){openBook((current+dir+shelf.length)%shelf.length,dir)}
- indexButton.hidden=false;
- indexButton.onclick=openIndex;
+ document.querySelectorAll('#about .index-key').forEach(button=>{
+   button.hidden=false;
+   button.addEventListener('click',openIndex);
+ });
  shelf.forEach(({book,title},i)=>{
    book.setAttribute('aria-haspopup','dialog');
    book.addEventListener('click',e=>{
