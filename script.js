@@ -1,12 +1,23 @@
 (()=>{
  const yearLabel=document.getElementById('copyright-year');
  if(yearLabel)yearLabel.textContent=String(new Date().getFullYear());
- const root=document.documentElement,selector=document.getElementById('theme');
+ const root=document.documentElement;
+ const headerSwitch=document.getElementById('theme');
+ const footerSwitch=document.getElementById('footer-theme');
+ const switches=[headerSwitch,footerSwitch];
+ let trigger=headerSwitch;
+ // Reuse the sun and moon artwork; both switches show the destination.
+ footerSwitch.prepend(...Array.from(headerSwitch.querySelectorAll('svg'),icon=>icon.cloneNode(true)));
  const welcome=document.getElementById('welcome');
  function reflect(){
-  const name=root.dataset.theme==='light'?'Switch to dark mode':'Switch to light mode';
+  const analog=root.dataset.theme==='light';
+  const destination=analog?'Digital POV':'Analog POV';
   document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
-  selector.setAttribute('aria-label',name);selector.title=name;
+  footerSwitch.querySelector('span').textContent=destination;
+  switches.forEach(button=>{
+   button.setAttribute('aria-label','Switch to '+destination);
+   button.setAttribute('aria-description',analog?'Dark mode':'Light mode');
+  });
  }
  function choose(theme){
   root.dataset.theme=theme;
@@ -20,12 +31,21 @@
    try {history.replaceState(history.state,'',url)} catch {}
   }
  }
- selector.addEventListener('click',()=>{
-  const theme=root.dataset.theme==='light'?'dark':'light';
-  if(welcome.showModal)enter(theme,true);
-  else choose(theme);
+ reflect();
+ switches.forEach(button=>{
+  button.hidden=false;
+  button.addEventListener('click',()=>{
+   trigger=button;
+   // The two layouts have different heights. Keep the footer in view on a switch.
+   const bottomGap=root.scrollHeight-window.innerHeight-window.scrollY;
+   const theme=root.dataset.theme==='light'?'dark':'light';
+   if(welcome.showModal)enter(theme,true);
+   else choose(theme);
+   if(button===footerSwitch){
+    window.scrollTo({top:root.scrollHeight-window.innerHeight-bottomGap,behavior:'instant'});
+   }
+  });
  });
- reflect();selector.hidden=false;
  if(!welcome.showModal){root.removeAttribute('data-welcome');return}
  const entrance=welcome.querySelector('.entrance');
  entrance.hidden=!root.hasAttribute('data-welcome');
@@ -62,7 +82,7 @@
   visual.style.removeProperty('opacity');
   active=false;
   if(deepLink)return;
-  if(!fromEntrance)selector.focus({preventScroll:true});
+  if(!fromEntrance)trigger.focus({preventScroll:true});
   else{
    const title=document.getElementById('name');
    title.tabIndex=-1;
