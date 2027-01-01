@@ -89,7 +89,7 @@
   entrance.inert=true;
   welcome.removeAttribute('aria-labelledby');
   welcome.removeAttribute('aria-describedby');
-  welcome.setAttribute('aria-label',theme==='dark'?'The Digital Mind':'The Thinking Mind');
+  welcome.setAttribute('aria-label',entrance.querySelector('.pathway[data-choice="'+theme+'"] .path-label').textContent);
   if(!welcome.open){
    root.setAttribute('data-welcome','');
    welcome.showModal();
