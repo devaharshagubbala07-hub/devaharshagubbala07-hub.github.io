@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 -185 269 185" fill="none" stroke="#3d1004">
+  <path stroke="#3d1004" stroke-width="2.8" opacity="1" stroke-dasharray="12 7" d="M-12 -156 C74 -190 133 -31 76 -30 C20 -30 67 -118 125 -84 C184 -52 174 -18 243 -49"/>
+  <path stroke="#3d1004" stroke-width="1" opacity="0.56" stroke-dasharray="2 4" d="M-12 -149.8 C74 -182 133 -26 76 -28 C20 -28.2 67 -109 125 -79.7 C184 -48.5 174 -16.5 243 -46.9"/>
+  <defs><g id="mark" stroke-linecap="round"><path stroke-width="3.5" d="M-20 -10Q-3 -10 0 0Q4 -8 19 -6"/></g></defs>
+  <use href="#mark" transform="translate(249 -52) rotate(-21.77) scale(0.94)"/>
+  <use href="#mark" transform="translate(213 -89) rotate(-21.77) scale(0.61)"/>
+  <use href="#mark" transform="translate(190 -67) rotate(-21.77) scale(0.4)"/>
+</svg>

@@ -1083,3 +1083,54 @@ body:has(#reader[open]){overflow:hidden}
  to{clip-path:polygon(-25% -20%,140% -20%,125% 120%,-30% 120%);color:var(--ink)}
 }
 @keyframes quote-credit{from{opacity:0;transform:translateY(4px)}}
+
+/* Flight Path: decorative background only, behind the contact details and closing quote. */
+#contact{isolation:isolate;--flight-opacity:.12}
+#contact::before,#contact::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  opacity:var(--flight-opacity);
+  background:no-repeat center / contain;
+}
+#contact::before{
+  top:20px;
+  right:max(-3vw,-70px);
+  width:min(28vw,298px);
+  aspect-ratio:268/260;
+  background-image:url(assets/flight-folds.svg);
+}
+#contact::after{
+  bottom:80px;
+  left:max(-5.5vw,-94px);
+  width:min(31vw,294px);
+  aspect-ratio:269/185;
+  background-image:url(assets/flight-signal.svg);
+}
+[data-theme=light] #contact{--flight-opacity:.06}
+[data-theme=light] #contact::before{
+  top:11px;
+  aspect-ratio:627/677;
+  background-image:url(assets/flight-swallow.webp);
+  filter:contrast(1.18) saturate(.72) brightness(.8);
+}
+[data-theme=light] #contact::after{background-image:url(assets/flight-ink.svg)}
+@media(max-width:1180px){
+  #contact::before{width:23vw;right:-4vw}
+  #contact::after{width:26vw}
+}
+@media(max-width:960px){
+  #contact::before,[data-theme=light] #contact::before{width:clamp(102px,65vw - 423px,186px);right:-4vw;top:6px}
+  #contact::after{width:23vw}
+}
+@media(max-width:740px){
+  #contact::before,[data-theme=light] #contact::before{width:clamp(60px,92vw - 224px,102px);top:3px;right:-5vw}
+  #contact::after{width:28vw;bottom:78px}
+}
+@media(max-width:560px){
+  #contact::after{width:min(32vw,132px);bottom:74px}
+}
+@media(forced-colors:active),print{
+  #contact::before,#contact::after{display:none}
+}

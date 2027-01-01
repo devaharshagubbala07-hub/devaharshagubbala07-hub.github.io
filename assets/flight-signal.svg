@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 -185 269 185" fill="none" stroke="#3d1004">
+  <path stroke="#cda7ff" stroke-width="2.8" opacity="1" d="M-12 -156 C74 -190 133 -31 76 -30 C20 -30 67 -118 125 -84 C184 -52 174 -18 243 -49"/>
+  <path stroke="#cda7ff" stroke-width="1" opacity="0.56" d="M-12 -149.8 C74 -182 133 -26 76 -28 C20 -28.2 67 -109 125 -79.7 C184 -48.5 174 -16.5 243 -46.9"/>
+  <path stroke="#cda7ff" stroke-width="1" opacity="0.56" d="M-12 -143.6 C74 -174 133 -21 76 -26 C20 -26.4 67 -100 125 -75.4 C184 -45 174 -15 243 -44.8"/>
+  <path stroke="#cda7ff" stroke-width="1" opacity="0.56" d="M-12 -137.4 C74 -166 133 -16 76 -24 C20 -24.6 67 -91 125 -71.1 C184 -41.5 174 -13.5 243 -42.7"/>
+  <path stroke="#6deaff" stroke-width="1" opacity="0.56" d="M-12 -131.2 C74 -158 133 -11 76 -22 C20 -22.8 67 -82 125 -66.8 C184 -38 174 -12 243 -40.6"/>
+  <path stroke="#6deaff" stroke-width="1" opacity="0.56" d="M-12 -125 C74 -150 133 -6 76 -20 C20 -21 67 -73 125 -62.5 C184 -34.5 174 -10.5 243 -38.5"/>
+  <path stroke="#6deaff" stroke-width="1" opacity="0.56" d="M-12 -118.8 C74 -142 133 -1 76 -18 C20 -19.2 67 -64 125 -58.2 C184 -31 174 -9 243 -36.4"/>
+  <defs><g id="mark" stroke-linecap="round"><path stroke="#6deaff" stroke-width="3" d="M-13 -9 0 0 -13 9"/><path stroke="#cda7ff" stroke-width="2" d="M-23 -9 -10 0 -23 9"/></g></defs>
+  <use href="#mark" transform="translate(249 -52) rotate(-21.77) scale(0.94)"/>
+  <use href="#mark" transform="translate(213 -89) rotate(-21.77) scale(0.61)"/>
+  <use href="#mark" transform="translate(190 -67) rotate(-21.77) scale(0.4)"/>
+</svg>
