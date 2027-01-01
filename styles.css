@@ -1052,3 +1052,34 @@ body:has(#reader[open]){overflow:hidden}
  .pen-plotter a{min-height:36px}
 }
 @media (prefers-reduced-motion:reduce){[data-theme=light] #portrait-menu[open]{animation:none}}
+
+@media(max-width:350px){.reach .mail{font-size:1rem;letter-spacing:-.025em}}
+
+/* A closing thought for each perspective, below the contact links. */
+[data-theme=light] .digital-quote,[data-theme=dark] .analog-quote{display:none}
+.closing-quote{text-align:center;border-top:1px solid var(--line);padding:clamp(2.9rem,5.1vw,5.2rem) 0}
+.closing-quote blockquote{margin:0 auto;font:400 clamp(1.38rem,2.5vw,2.35rem)/1.39 Space,Arial,sans-serif;letter-spacing:-.034em;color:var(--ink);text-wrap:balance}
+.analog-quote blockquote{font:italic 400 clamp(1.43rem,2.53vw,2.45rem)/1.38 var(--serif);letter-spacing:-.028em}
+.closing-quote figcaption{margin-top:1.5rem;font:400 .875rem/1.5 Code,monospace;letter-spacing:.145em;text-transform:uppercase;color:var(--text)}
+.analog-quote figcaption{color:var(--pop)}
+@media(max-width:560px){
+ .closing-quote blockquote{max-width:21em}
+ .closing-quote br{display:none}
+ .closing-quote figcaption{margin-top:1.15rem}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ :root:not(.pause-library) .closing-quote.waiting>*{opacity:0}
+ :root:not(.pause-library) .closing-quote.reveal .word{display:inline-block;animation:quote-signal .36s steps(6,end) var(--delay) backwards}
+ :root:not(.pause-library) .analog-quote.reveal .word{animation:quote-ink .31s ease-in-out var(--delay) backwards}
+ :root:not(.pause-library) .closing-quote.reveal figcaption{animation:quote-credit .4s ease .76s backwards}
+}
+@keyframes quote-signal{
+ 0%{opacity:0;transform:translateY(.16em);color:var(--pop)}
+ 45%{opacity:1;color:var(--pop);text-shadow:0 0 .38em #61dfff66}
+ 100%{transform:none;color:var(--ink)}
+}
+@keyframes quote-ink{
+ from{clip-path:polygon(-25% -20%,-15% -20%,-30% 120%,-30% 120%);color:var(--pop)}
+ to{clip-path:polygon(-25% -20%,140% -20%,125% 120%,-30% 120%);color:var(--ink)}
+}
+@keyframes quote-credit{from{opacity:0;transform:translateY(4px)}}

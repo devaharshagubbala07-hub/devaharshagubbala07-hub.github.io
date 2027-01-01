@@ -1240,3 +1240,45 @@
  }else document.addEventListener('palettechange',()=>{visible=!!mind.offsetWidth;sync()});
  sync();
 })();
+
+// Play each sign-off once, when that theme's quote actually comes into view.
+(()=>{
+ const root=document.documentElement;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches||!('IntersectionObserver' in window))return;
+ const watch=new IntersectionObserver(entries=>{
+   for(const {target:quote,isIntersecting,intersectionRatio} of entries){
+     if(!isIntersecting||intersectionRatio<.22)continue;
+     watch.unobserve(quote);
+     quote.classList.remove('waiting');
+     if(reduced.matches||root.classList.contains('pause-library'))continue;
+
+     const line=quote.querySelector('blockquote');
+     const original=[...line.childNodes];
+     let delay=0;
+     for(const node of original){
+       if(node.nodeType!==Node.TEXT_NODE)continue;
+       const words=node.textContent.split(/(\s+)/).map(token=>{
+         if(!token.trim())return token;
+         const word=document.createElement('span');
+         word.className='word';
+         word.textContent=token;
+         word.style.setProperty('--delay',delay+'ms');
+         delay+=quote.classList.contains('analog-quote') ? 14*token.length+15 : 56;
+         return word;
+       });
+       node.replaceWith(...words);
+     }
+     quote.classList.add('reveal');
+     // Return to plain, selectable sentences when the reveal finishes.
+     setTimeout(()=>{
+       quote.classList.remove('reveal');
+       line.replaceChildren(...original);
+     },delay+500);
+   }
+ },{threshold:.22});
+ document.querySelectorAll('.closing-quote').forEach(quote=>{
+   quote.classList.add('waiting');
+   watch.observe(quote);
+ });
+})();
