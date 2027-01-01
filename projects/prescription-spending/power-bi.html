@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10273b">
+<title>What drove a $5.30B increase? | Power BI case study · Devaharsha Gubbala</title>
+<meta name="description" content="A Medicare Part D case study with an interactive spending breakdown, a downloadable Power BI project and the DAX behind the measures.">
+<style>
+@font-face{font-family:DM;src:url(../../assets/fonts/dm-sans-400.woff) format('woff');font-display:swap}
+@font-face{font-family:DM;font-weight:700;src:url(../../assets/fonts/dm-sans-700.woff) format('woff');font-display:swap}
+@font-face{font-family:Fraunces;src:url(../../assets/fonts/fraunces.woff) format('woff');font-display:swap}
+:root{--navy:#10273b;--ink:#152f45;--green:#006c61;--mint:#81eacf;--blue:#38739d;--muted:#4b6476;--line:#d4e0e6;--paper:#f6f9fa;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.03rem/1.58 DM,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--green);text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #cc7918;outline-offset:4px}
+.wrap{width:min(1130px,90%);margin:auto}
+.skip{position:absolute;top:-150px;padding:10px;background:white}
+.skip:focus{top:0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:400 clamp(1.65rem,3vw,2.2rem)/1.16 Fraunces,Georgia,serif;letter-spacing:-.04em}
+h1{font-size:clamp(3.1rem,5.65vw,4.8rem);line-height:1.04;margin:18px 0 22px;max-width:14ch}
+h1 em{color:var(--mint);font-style:normal;white-space:nowrap}
+h3{font-size:1.1rem}
+header,.hero,.package{background:var(--navy);color:white}
+nav,nav div,footer,.row,.controls,.package,.examples,figcaption{display:flex;align-items:center;justify-content:space-between;gap:22px}
+nav{padding:18px 0;border-bottom:1px solid #335063}
+nav a,footer a,.links a{font-size:.92rem;font-weight:bold;text-decoration:none}
+nav a{color:#f3faff}
+nav a:hover,footer a:hover,.links a:hover{text-decoration:underline}
+nav div a:last-child,.hero .eyebrow,.package .eyebrow{color:var(--mint)}
+.eyebrow{font:700 .74rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--green);margin-bottom:10px}
+.split,.readout,.breakdown,.three,.metrics{display:grid;gap:40px}
+.split{grid-template-columns:1.23fr 1fr;align-items:center;gap:6%;padding:56px 0 62px}
+.hero p:last-child{color:#d3e1eb;max-width:51ch;font-size:1.08rem}
+figure{padding-top:10px}
+figcaption{gap:9px;font-weight:bold}
+small{font-weight:400;font-size:.78rem;color:#c1d4df}
+.trend{display:flex;gap:4%;margin-top:24px;background:repeating-linear-gradient(to top,#365065 0 1px,transparent 1px 25%);background-size:100% calc(100% - 30px);background-repeat:no-repeat}
+.trend div{display:flex;flex:1;flex-direction:column;justify-content:end;align-items:center;height:208px;gap:7px}
+.trend span,.trend b{font-size:clamp(.74rem,1.13vw,.91rem)}
+.trend i{border-radius:4px 4px 0 0;width:80%;height:calc(var(--h) * .7);background:#6093b6}
+.trend b{height:23px;color:#adc8da;font-weight:400}
+.trend div:last-child{color:var(--mint);font-weight:700}
+.trend div:last-child i{background:var(--mint)}
+.readout{padding:44px 0;grid-template-columns:1fr 2fr;align-items:start}
+.readout p,.three p,.method details p{color:#3d5366}
+strong{color:var(--ink)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);box-shadow:0 9px 36px #15374908}
+.row{align-items:end;flex-wrap:wrap}
+.controls{gap:12px}
+label{display:grid;gap:3px;font-size:.79rem;font-weight:700}
+select,button{font:inherit;cursor:pointer;color:var(--ink)}
+select{border:1px solid #9db3c3;border-radius:7px;background:#fff;padding:8px 10px;font-size:1rem;min-height:44px}
+#drug{min-width:185px}
+.caption,.source,.examples,#context,.metrics span,.status{font-size:.91rem;color:var(--muted)}
+.caption{margin-top:13px}
+.metrics,.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.metrics{margin:24px 0 30px;padding:20px 0;gap:0;border-block:1px solid var(--line);font-size:.96rem}
+.metrics>div:not(:first-child){border-left:1px solid var(--line);padding-left:10%}
+.metrics strong{display:block;font-size:clamp(1.65rem,3vw,2.3rem);line-height:1.27;letter-spacing:-.045em}
+.breakdown{grid-template-columns:1fr 1.6fr;align-items:center}
+.breakdown p{margin-top:8px;color:var(--muted)}
+.bars>div{display:grid;grid-template-columns:7.4rem 1fr 6.4rem;align-items:center;gap:10px;min-height:40px;font-size:.94rem}
+.bars strong{text-align:right}
+.bars i{height:16px;background:#f2f6f8;position:relative}
+.bars i:before{content:'';position:absolute;left:50%;top:-5px;height:26px;width:1px;background:#91a6b6}
+.bars i:after{content:'';position:absolute;left:50%;background:var(--green);height:100%;width:var(--size)}
+.bars .negative i:after{background:#b95a28;left:auto;right:50%}
+.bars div:last-child{font-weight:700;border-top:1px solid var(--line);margin-top:4px;padding-top:5px}
+.bars div:last-child i:after{background:var(--ink)}
+#context{background:#edf7f5;border-left:3px solid var(--green);padding:12px 15px;margin:24px 0 0;color:#234b4a}
+#context.caution{background:#fff6e7;border-color:#b95a28;color:#724222}
+.examples{justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-top:17px}
+.examples button{padding:7px 12px;background:transparent;border:1px solid var(--line);border-radius:6px;font-size:.86rem;font-weight:bold}
+.examples button:hover{background:#eff5f8}
+.method{padding:60px 0 52px}
+.three{margin:26px 0 34px;gap:4%}
+.three article{padding-top:15px;border-top:2px solid var(--green)}
+.three p{font-size:.98rem;margin-top:8px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{padding:17px 0;font-weight:bold;cursor:pointer}
+details>div{padding-bottom:22px}
+details p{margin-bottom:12px;max-width:85ch}
+code{overflow-wrap:anywhere}
+pre{padding:22px;white-space:pre-wrap;background:#e9f0f3;font-size:.87rem}
+.package{padding:clamp(22px,3vw,36px);border-radius:14px;scroll-margin-top:1rem}
+.package p:not(.eyebrow){color:#d5e3e9;max-width:65ch;margin-top:13px}
+.package code{font-size:.91em}
+.links{display:grid;gap:16px;text-align:center;flex:none}
+.links a{color:var(--mint)}
+.links .button{background:var(--mint);color:var(--navy);padding:12px 18px;border-radius:8px}
+.source{padding:25px 0 38px}
+footer{border-top:1px solid var(--line);padding:23px 0 40px}
+@media(max-width:860px){
+ .split,.readout,.breakdown,.three{grid-template-columns:1fr;gap:24px}
+ .split{padding:38px 0}
+ .hero p:last-child{max-width:60ch}
+ .trend div{height:170px}
+ .trend{gap:3%;margin-top:14px}
+ .package{display:block}
+ .links{margin-top:22px;justify-content:start}
+ .three article{padding-top:10px}
+}
+@media(max-width:620px){
+ .home,nav a,footer a{font-size:.81rem}
+ nav div a:first-child{display:none}
+ nav{gap:8px}
+ .eyebrow{font-size:.67rem}
+ .readout{padding:32px 0;gap:12px}
+ .metrics{grid-template-columns:1fr;gap:12px;margin:15px 0}
+ .metrics>div,.metrics>div:not(:first-child){display:grid;grid-template-columns:auto auto;align-items:center;justify-content:space-between;border-left:0;padding:0;font-size:.89rem}
+ .metrics span{grid-column:1/-1;font-size:.82rem;text-align:right}
+ .metrics strong{font-size:1.35rem;text-align:right}
+ .controls{width:100%}
+ .controls label:first-child{flex:1;min-width:0}
+ #drug{min-width:0;width:100%}
+ .bars>div{font-size:.82rem;grid-template-columns:6rem 1fr 4.8rem;gap:4px}
+ .examples button{min-height:44px}
+ .examples{font-size:0}
+ .method{padding:40px 0}
+ footer{flex-wrap:wrap;gap:12px}
+ .trend span,.trend b{font-size:clamp(.63rem,3.2vw,.83rem)}
+ figcaption{font-size:.86rem}
+ small{font-size:.68rem}
+ h1{font-size:clamp(2.3rem,10vw,3.4rem)}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to analysis</a>
+<header>
+ <nav class="wrap" aria-label="Project navigation">
+  <a href="../../#rx" class="home">← Devaharsha Gubbala</a>
+  <div><a href="./">Web dashboard</a><a href="#report">Power BI project ↓</a></div>
+ </nav>
+</header>
+<main id="main">
+ <section class="hero">
+  <div class="wrap split">
+   <div>
+    <p class="eyebrow">Power BI case study &nbsp;/&nbsp; Medicare Part D</p>
+    <h1>More fills drove a <em>$5.30B</em> increase.</h1>
+    <p>In 2024, Medicare Part D spending on selected GLP-1 and GIP drugs rose 23.9%. Prescription fills rose 34.5%, even as average spending per fill fell 7.9%.</p>
+   </div>
+   <figure>
+    <figcaption>Gross spending before rebates <small>USD, billions</small></figcaption>
+    <div class="trend" role="img" aria-label="Gross spending by year: 2020, $7.02 billion; 2021, $9.95 billion; 2022, $13.91 billion; 2023, $22.21 billion; 2024, $27.51 billion">
+      <div><span>$7.02B</span><i style="--h:25.527%"></i><b>2020</b></div>
+      <div><span>$9.95B</span><i style="--h:36.175%"></i><b>2021</b></div>
+      <div><span>$13.91B</span><i style="--h:50.567%"></i><b>2022</b></div>
+      <div><span>$22.21B</span><i style="--h:80.732%"></i><b>2023</b></div>
+      <div><span>$27.51B</span><i style="--h:100.000%"></i><b>2024</b></div>
+    </div>
+   </figure>
+  </div>
+ </section>
+ <div class="wrap">
+  <section class="readout">
+   <h2>Where would I start a budget review?</h2>
+   <p>At the 2023 average of $1,368.14 per fill, the extra 5.60 million fills would have added <strong>$7.66B</strong>. The lower average offset <strong>$2.36B</strong>. I’d look at Mounjaro (+$3.98B) and Ozempic (+$3.78B) first. Together their increases exceeded the group’s net change because spending fell on other drugs, including Trulicity (−$1.91B).</p>
+  </section>
+  <section class="panel" aria-labelledby="driver">
+   <div class="row">
+    <div>
+     <p class="eyebrow">Interactive walkthrough</p>
+     <h2 id="driver">What changed for one drug?</h2>
+    </div>
+    <div class="controls">
+     <label>Product<select id="drug"><option>Bydureon Bcise</option><option>Byetta</option><option>Liraglutide</option><option>Mounjaro</option><option selected>Ozempic</option><option>Rybelsus</option><option>Trulicity</option><option>Victoza 2-Pak</option><option>Victoza 3-Pak</option><option>Wegovy</option><option>Zepbound</option></select></label>
+     <label>Year<select id="year"><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select></label>
+    </div>
+   </div>
+   <p class="caption">This browser example uses the same CMS data and calculation order as the Power BI report. Choose a product and compare it with the previous year.</p>
+   <noscript>Enable JavaScript for the product comparison, or download the Power BI project below.</noscript>
+   <div id="results" hidden>
+    <div class="metrics">
+     <div>Gross spending<strong id="spend"></strong><span id="spend0"></span></div>
+     <div>Prescription fills<strong id="fills"></strong><span id="fills0"></span></div>
+     <div>Average per fill<strong id="avg"></strong><span id="avg0"></span></div>
+    </div>
+    <div class="breakdown" id="bridge">
+     <div><h3 id="chart-title">Spending change</h3><p id="takeaway"></p></div>
+     <div class="bars" aria-labelledby="chart-title" role="group">
+      <div><span>Fill volume</span><i aria-hidden="true"></i><strong></strong></div>
+      <div><span>Spend per fill</span><i aria-hidden="true"></i><strong></strong></div>
+      <div><span>Total change</span><i aria-hidden="true"></i><strong></strong></div>
+     </div>
+    </div>
+    <p id="context" role="status" aria-live="polite" aria-atomic="true"></p>
+   </div>
+   <p class="examples">Try a different case: <button data-drug="Trulicity">Spending fell</button><button data-drug="Wegovy">Small baseline</button><button data-drug="Liraglutide">Missing year</button></p>
+  </section>
+  <section class="method">
+   <p class="eyebrow">Behind the report</p>
+   <h2>How I built the Power BI dashboard</h2>
+   <div class="three">
+    <article><h3>01 &nbsp; Spending overview</h3><p>On the first page, year and drug group filters update the totals, rankings and share of listed spending. The five-year trend stays visible so a single year keeps its context.</p></article>
+    <article><h3>02 &nbsp; Growth &amp; drivers</h3><p>I calculate the volume effect at last year’s average, then apply the change in average to this year’s fills. That order makes the two amounts add up to the full change before rounding.</p></article>
+    <article><h3>03 &nbsp; Definitions &amp; checks</h3><p>I keep release totals independent of the page filters. That way I can spot a missing record or a double count without clearing every selection first.</p></article>
+   </div>
+   <details>
+    <summary>Data model and reconciliation</summary>
+    <div><p>CMS publishes both manufacturer rows and product totals. I kept only <b>Overall</b> rows and used brand plus ingredient to distinguish the 3,625 products. The selected group covers single-agent GLP-1 products and tirzepatide, excluding insulin combinations.</p>
+    <p>In Power Query I reshape the five years into 16,192 reported product-year rows. The <b>Drug</b> and <b>Year</b> tables each filter <b>DrugYear</b> in one direction. It stores fills and integer cents. An unreported year stays missing, rather than becoming a zero.</p>
+    <p>For 2024, the selected group totals 21,833,867 fills and $27,513,350,127.66 across 11 products. This is 9.53% of gross spending in the file. The 2023 total covers nine reported products. Changes in the mix can move the average even without a change in any one product’s price.</p>
+    <a href="https://github.com/devaharshagubbala07-hub/prescription-spending-analysis/blob/main/powerbi/MODEL.md">Model diagram and field definitions ↗</a></div>
+   </details>
+   <details>
+    <summary>Five DAX measures used in the report</summary>
+    <div><p>I divide total spending by total fills, so a product with 142 fills doesn’t carry the same weight as one with millions. The two components require one product and two consecutive years of data.</p>
+    <pre><code>Total spending =
+DIVIDE(SUM('DrugYear'[SpendingCents]), 100)
+
+Prescription fills =
+SUM('DrugYear'[Fills])
+
+Average spending per fill =
+DIVIDE([Total spending], [Prescription fills])
+
+Fill-volume component =
+VAR Valid = HASONEVALUE('Drug'[Product])
+    &amp;&amp; HASONEVALUE('Year'[Year])
+    &amp;&amp; NOT ISBLANK([Prior-year spending])
+    &amp;&amp; NOT ISBLANK([Total spending])
+    &amp;&amp; [Prior-year fills] &gt; 0
+    &amp;&amp; [Prescription fills] &gt; 0
+RETURN IF(Valid,
+    ([Prescription fills] - [Prior-year fills]) * [Prior-year average per fill])
+
+Average-spend component =
+VAR Valid = HASONEVALUE('Drug'[Product])
+    &amp;&amp; HASONEVALUE('Year'[Year])
+    &amp;&amp; NOT ISBLANK([Prior-year spending])
+    &amp;&amp; NOT ISBLANK([Total spending])
+    &amp;&amp; [Prior-year fills] &gt; 0
+    &amp;&amp; [Prescription fills] &gt; 0
+RETURN IF(Valid,
+    [Prescription fills] * ([Average spending per fill] - [Prior-year average per fill]))</code></pre>
+    <a href="https://github.com/devaharshagubbala07-hub/prescription-spending-analysis/blob/main/powerbi/DAX_MEASURES.md">All 21 measures and their definitions ↗</a></div>
+   </details>
+  </section>
+  <section class="package" id="report">
+   <div><p class="eyebrow">Report files &nbsp;/&nbsp; PBIP</p>
+    <h2>Explore the Power BI project</h2>
+    <p>Extract the ZIP, open <code>powerbi/PrescriptionSpending.pbip</code> in Power BI Desktop and refresh. Run <b>Release checks</b> in DAX query view to compare the model against nine reference checks.</p>
+    <p class="status">I checked the project structure and source totals. Desktop refresh, DAX execution and visual rendering still need verification.</p>
+   </div>
+   <div class="links">
+    <a class="button" href="https://raw.githubusercontent.com/devaharshagubbala07-hub/prescription-spending-analysis/main/downloads/PrescriptionSpending_PowerBI_v2.zip">Download project (.zip) ↓</a>
+    <a href="https://github.com/devaharshagubbala07-hub/prescription-spending-analysis/tree/main/powerbi">Setup and report source ↗</a>
+   </div>
+  </section>
+  <p class="source">Source: <a href="https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug">CMS Medicare Part D Spending by Drug</a>, June 2026 release, 2020–2024. This independent project uses public aggregate data. Fills are not unique patients; gross spending excludes rebate adjustments and does not measure net cost.</p>
+ </div>
+</main>
+<footer class="wrap"><a href="../../#rx">← Back to portfolio</a><a href="./">Prescription spending dashboard →</a></footer>
+<script>
+'use strict';
+// Subset of outputs/selected_incretin_drugs.csv, checked against the June 2026 CMS release.
+// Each reported year contains [gross spending in cents, prescription fills].
+const products = {
+  "Bydureon Bcise": {
+    "ingredient": "Exenatide Microspheres",
+    "series": {
+      "2020": [26616095099,245742],
+      "2021": [37924346702,316214],
+      "2022": [35507875797,277165],
+      "2023": [28405675899,212804],
+      "2024": [21535467845,178931]
+    }
+  },
+  "Byetta": {
+    "ingredient": "Exenatide",
+    "series": {
+      "2020": [4767663152,39793],
+      "2021": [3798866249,28346],
+      "2022": [2750096116,19590],
+      "2023": [2064562617,14042],
+      "2024": [1587747966,11712]
+    }
+  },
+  "Liraglutide": {
+    "ingredient": "Liraglutide",
+    "series": {
+      "2024": [4809582439,62254]
+    }
+  },
+  "Mounjaro": {
+    "ingredient": "Tirzepatide",
+    "series": {
+      "2022": [14403515232,121095],
+      "2023": [236138415710,1821486],
+      "2024": [633694264070,5105397]
+    }
+  },
+  "Ozempic": {
+    "ingredient": "Semaglutide",
+    "series": {
+      "2020": [145581226710,1204138],
+      "2021": [262169434830,2016177],
+      "2022": [462816064340,3410839],
+      "2023": [919404843510,6927972],
+      "2024": [1297029634700,10417182]
+    }
+  },
+  "Rybelsus": {
+    "ingredient": "Semaglutide",
+    "series": {
+      "2020": [7344440861,68091],
+      "2021": [45456382329,367858],
+      "2022": [97489447013,686346],
+      "2023": [166590694330,1075026],
+      "2024": [189008202600,1251733]
+    }
+  },
+  "Trulicity": {
+    "ingredient": "Dulaglutide",
+    "series": {
+      "2020": [328487306190,2823185],
+      "2021": [470217472360,3704201],
+      "2022": [622529166760,4610823],
+      "2023": [736385622430,5316020],
+      "2024": [545413472510,4305141]
+    }
+  },
+  "Victoza 2-Pak": {
+    "ingredient": "Liraglutide",
+    "series": {
+      "2020": [34947615875,400626],
+      "2021": [33489795737,349866],
+      "2022": [31920550929,308357],
+      "2023": [31721356547,293462],
+      "2024": [7783272114,108521]
+    }
+  },
+  "Victoza 3-Pak": {
+    "ingredient": "Liraglutide",
+    "series": {
+      "2020": [154581541480,1040550],
+      "2021": [142229258310,884941],
+      "2022": [123859487240,724049],
+      "2023": [100463514520,574218],
+      "2024": [20306305037,181068]
+    }
+  },
+  "Wegovy": {
+    "ingredient": "Semaglutide",
+    "series": {
+      "2023": [19977359,142],
+      "2024": [30128329140,211575]
+    }
+  },
+  "Zepbound": {
+    "ingredient": "Tirzepatide",
+    "series": {
+      "2024": [38734345,353]
+    }
+  }
+};
+const el=id=>document.getElementById(id);
+const integer=new Intl.NumberFormat('en-US');
+const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function compact(value,signed=false) {
+ const n=Math.abs(value);
+ const [scale,unit]=n>=1e9?[1e9,'B']:n>=1e6?[1e6,'M']:n>=1e3?[1e3,'K']:[1,''];
+ return (value<0?'−':signed && value>0?'+':'')+'$'+(n/scale).toFixed(2)+unit;
+}
+function describe(row){
+ if(!row) return null;
+ const [cents,fills]=row;
+ return {gross:cents/100,fills,avg:cents/100/fills};
+}
+function compare(){
+ const name=el('drug').value,y=Number(el('year').value);
+ const {ingredient,series}=products[name];
+ const now=describe(series[y]),prev=describe(series[y-1]);
+ const label=name+(ingredient===name?'':' ('+ingredient+')');
+ const metrics={spend:r=>compact(r.gross),fills:r=>integer.format(r.fills),avg:r=>dollars.format(r.avg)};
+ for(const [id,format] of Object.entries(metrics)){
+  el(id).textContent=now?format(now):'Unavailable';
+  el(id+'0').textContent=(y-1)+': '+(prev?format(prev):'Unavailable');
+ }
+ const valid=!!(now && prev && prev.fills && now.fills);
+ const small=valid && prev.fills<1000;
+ const context=el('context');
+ el('bridge').hidden=!valid;
+ context.classList.toggle('caution',!valid||small);
+ if(valid){
+  const delta=now.gross-prev.gross;
+  const count=now.fills-prev.fills;
+  const volume=count*prev.avg;
+  const average=now.fills*(now.avg-prev.avg);
+  const diffs=[volume,average,delta];
+  const max=Math.max(1,...diffs.map(Math.abs));
+  document.querySelectorAll('.bars>div').forEach((bar,index)=>{
+   const value=diffs[index];
+   bar.classList.toggle('negative',value<0);
+   bar.style.setProperty('--size',(50*Math.abs(value)/max)+'%');
+   bar.querySelector('strong').textContent=compact(value,true);
+   bar.querySelector('strong').title=dollars.format(value);
+  });
+  el('chart-title').textContent=name+' · '+(y-1)+' to '+y;
+  el('takeaway').textContent=integer.format(Math.abs(count))+(count<0?' fewer':' more')+
+   ' fills at the prior average '+(volume<0?'reduced spending by ':'added ')+compact(Math.abs(volume))+
+   '. The average per fill '+(average<0?'fell':'rose')+' by '+dollars.format(Math.abs(now.avg-prev.avg))+'.';
+  context.textContent=label+': gross spending '+(delta>=0?'rose':'fell')+' by '+compact(Math.abs(delta))+
+   ' in '+y+'. '+(small?'Only '+integer.format(prev.fills)+' fills were reported in '+(y-1)+'. A growth percentage would exaggerate the scale of that change.':
+   'The two amounts reconcile before rounding. A change in spending per fill is not necessarily a price change.');
+ }else{
+  const missing=[!prev?y-1:null,!now?y:null].filter(Boolean).join(' and ');
+  context.textContent=label+': CMS has no reported observation for '+missing+
+   ' in this file. A missing value is not zero, so the year-over-year comparison is unavailable.';
+ }
+ el('results').hidden=false;
+}
+el('drug').addEventListener('change',compare);
+el('year').addEventListener('change',compare);
+document.querySelectorAll('[data-drug]').forEach(button=>button.addEventListener('click',()=>{
+ el('year').value='2024';
+ el('drug').value=button.dataset.drug;
+ compare();
+}));
+compare();
+</script>
+</body>
+</html>

@@ -1,4 +1,6 @@
 (()=>{
+ const yearLabel=document.getElementById('copyright-year');
+ if(yearLabel)yearLabel.textContent=String(new Date().getFullYear());
  const root=document.documentElement,selector=document.getElementById('theme');
  const welcome=document.getElementById('welcome');
  function reflect(){
@@ -1033,7 +1035,7 @@
      const link=a.cloneNode(true);
      link.target='_blank';link.rel='noopener';
      if(!n)link.className='primary';
-     else link.prepend(document.querySelector('.heroacts .gh').cloneNode(true));
+     else if(link.hostname==='github.com')link.prepend(document.querySelector('.heroacts .gh').cloneNode(true));
      pick('.actions').append(link);
    });
    show(page,orbit?null:dir===0?'opening':dir===1?'turn':'turn reverse');
