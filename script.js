@@ -13,8 +13,8 @@
   const analog=root.dataset.theme==='light';
   const destination=analog?'Digital POV':'Analog POV';
   document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
-  footerSwitch.querySelector('span').textContent=destination;
   switches.forEach(button=>{
+   button.querySelector('span').textContent=button===footerSwitch?'Switch to '+destination:destination;
    button.setAttribute('aria-label','Switch to '+destination);
    button.setAttribute('aria-description',analog?'Dark mode':'Light mode');
   });
