@@ -4,6 +4,8 @@
 
 Reporting Analyst at Merative, **January 2026–Present**. The professional case notes describe claims reporting, cohort definitions, cost and utilization reporting, and dashboard migration checks. Client names, data and internal deliverables remain private.
 
+Earlier, as a [Healthcare Data Analyst at Wilco Solutions IT Pvt. Ltd.](https://devaharshagubbala07-hub.github.io/#wilco) (September 2022–June 2023), I used SQL, Tableau and Excel to analyze patient scheduling, wait times, missed appointments and visit completion rates.
+
 ## Featured projects
 
 | Project | Data | Focus |
